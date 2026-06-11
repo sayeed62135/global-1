@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book your Hajj or Umrah journey with Al-Noor Travels. Simple, secure booking with premium packages and expert guidance.">
+  <meta name="keywords" content="Hajj Booking, Umrah Booking, Pilgrimage Reservation, Al-Noor Travels">
+  <meta name="author" content="Al-Noor Travels">
+  <title>Book Your Journey | Al-Noor Travels</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+  <!-- Remix Icon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Page-specific styles for elements not covered in styles.css -->
+  <style>
+    /* Form Group */
+    .form-group__label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.3px;
+    }
+    .form-group__label .required {
+      color: #dc2626;
+      margin-left: 2px;
+    }
+    .form-group__input {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+      background: var(--white);
+      transition: all var(--trans-fast);
+      color: var(--text-dark);
+    }
+    .form-group__input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(197,165,90,0.12);
+    }
+    .form-group__input::placeholder {
+      color: var(--text-light);
+    }
+    .form-group__input--gold {
+      border-color: rgba(197,165,90,0.25);
+      background: rgba(197,165,90,0.02);
+    }
+    .form-group__input--gold:focus {
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(197,165,90,0.1);
+    }
+    .form-group__select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A8A9A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    .form-group__textarea {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border: 1.5px solid rgba(197,165,90,0.25);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+      background: rgba(197,165,90,0.02);
+      resize: vertical;
+      min-height: 120px;
+      transition: all var(--trans-fast);
+      color: var(--text-dark);
+    }
+    .form-group__textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(197,165,90,0.1);
+    }
+    .form-group__textarea::placeholder {
+      color: var(--text-light);
+    }
+    .form-group__error {
+      color: #dc2626;
+      font-size: 0.75rem;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Package Select Cards */
+    .package-select__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+    }
+    .package-select-card {
+      padding: var(--space-2xl) var(--space-xl);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--trans-base);
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .package-select-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--grad-gold);
+      opacity: 0;
+      transition: opacity var(--trans-fast);
+    }
+    .package-select-card:hover {
+      border-color: rgba(197,165,90,0.4);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .package-select-card:hover::before {
+      opacity: 0.5;
+    }
+    .package-select-card.selected {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-gold);
+      background: linear-gradient(135deg, rgba(197,165,90,0.04), rgba(197,165,90,0.01));
+    }
+    .package-select-card.selected::before {
+      opacity: 1;
+    }
+    .package-select-card__icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-lg);
+      font-size: 1.75rem;
+      background: linear-gradient(135deg, rgba(197,165,90,0.12), rgba(197,165,90,0.04));
+      color: var(--gold);
+      transition: all var(--trans-base);
+    }
+    .package-select-card.selected .package-select-card__icon {
+      background: var(--grad-gold);
+      color: var(--night);
+      box-shadow: var(--shadow-gold);
+    }
+    .package-select-card__name {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.35rem;
+    }
+    .package-select-card__price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .package-select-card__duration {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: var(--space-md);
+    }
+    .package-select-card__features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+    }
+    .package-select-card__features li {
+      font-size: 0.82rem;
+      color: var(--text-body);
+      padding: 0.25rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .package-select-card__features li i {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+    .package-select-card__check {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--grad-green);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: scale(0);
+      transition: all var(--trans-fast);
+    }
+    .package-select-card.selected .package-select-card__check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Form Actions */
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--border);
+      gap: var(--space-md);
+    }
+
+    /* Button Variants */
+    .btn--primary {
+      background: var(--grad-gold);
+      color: var(--night);
+      box-shadow: var(--shadow-gold);
+    }
+    .btn--primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-gold-lg);
+    }
+    .btn--primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn--primary:hover::before {
+      left: 100%;
+    }
+    .btn--secondary {
+      border: 1.5px solid var(--border);
+      color: var(--text-body);
+      background: var(--white);
+    }
+    .btn--secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .btn--glow {
+      animation: btnGlow 2s ease-in-out infinite;
+    }
+    @keyframes btnGlow {
+      0%, 100% { box-shadow: var(--shadow-gold); }
+      50% { box-shadow: var(--shadow-gold-lg), 0 0 30px rgba(197,165,90,0.3); }
+    }
+
+    /* Review Section */
+    .review-section {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      border: 1px solid var(--border);
+    }
+    .review-section__group {
+      margin-bottom: var(--space-xl);
+    }
+    .review-section__group:last-child {
+      margin-bottom: 0;
+    }
+    .review-section__group-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .review-item:last-child {
+      border-bottom: none;
+    }
+    .review-item__label {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .review-item__value {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+    .review-item__value--gold {
+      color: var(--gold);
+      font-size: 1.25rem;
+    }
+    .review-item--total {
+      border-top: 2px solid var(--gold);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-md);
+    }
+
+    /* Booking Success */
+    .booking-success__title {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: var(--space-md);
+    }
+    .booking-success__text {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      max-width: 500px;
+      margin: 0 auto var(--space-xl);
+      line-height: 1.7;
+    }
+    .booking-success__ref {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(197,165,90,0.1), rgba(197,165,90,0.03));
+      border: 1px solid rgba(197,165,90,0.25);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-xl);
+      margin-bottom: var(--space-2xl);
+    }
+    .booking-success__ref-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.25rem;
+    }
+    .booking-success__ref-number {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    /* Confetti */
+    .confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -10px;
+      animation: confettiFall 3s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg) translateX(var(--drift, 0px));
+        opacity: 0;
+      }
+    }
+
+    /* Panel title & subtitle */
+    .panel-title {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: var(--space-md);
+    }
+    .panel-subtitle {
+      color: var(--text-light);
+      margin-bottom: var(--space-2xl);
+      line-height: 1.7;
+    }
+
+    /* Bismillah */
+    .bismillah {
+      font-family: var(--font-arabic);
+      font-size: 1.6rem;
+      color: rgba(197,165,90,0.5);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .package-select__grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .form-actions {
+        flex-wrap: wrap;
+      }
+      .form-actions .btn {
+        flex: 1;
+        min-width: 140px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== PRELOADER ========== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__crescent">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 10C30 10 14 26 14 46C14 66 30 82 50 82C36 82 24 70 24 46C24 22 36 10 50 10Z" fill="url(#crescentGrad)" />
+          <defs><linearGradient id="crescentGrad" x1="14" y1="10" x2="50" y2="82"><stop stop-color="#F0D88A"/><stop offset="1" stop-color="#C5A55A"/></linearGradient></defs>
+        </svg>
+        <div class="preloader__ring"></div>
+        <div class="preloader__ring preloader__ring--outer"></div>
+      </div>
+      <div class="preloader__text">AL-NOOR</div>
+      <div class="preloader__arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="preloader__bar">
+        <div class="preloader__bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-icon">
+          <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="21" cy="21" r="20" stroke="#C5A55A" stroke-width="1.5"/>
+            <path d="M21 6C14 6 9 12 9 18C9 24 14 30 21 30C16 26 14 22 14 18C14 14 16 10 21 6Z" fill="#C5A55A"/>
+            <circle cx="24" cy="14" r="2" fill="#C5A55A"/>
+          </svg>
+        </span>
+        <span class="navbar__logo-text">Al-<span>Noor</span> Travels</span>
+      </a>
+
+      <div class="navbar__links">
+        <a href="index.html" class="navbar__link">Home</a>
+        <a href="about.html" class="navbar__link">About</a>
+        <a href="gallery.html" class="navbar__link">Hajj</a>
+        <a href="gallery.html" class="navbar__link">Umrah</a>
+        <a href="gallery.html" class="navbar__link">Gallery</a>
+        <a href="contact.html" class="navbar__link">Contact</a>
+      </div>
+
+      <a href="booking.html" class="navbar__cta active">
+        <i class="ri-calendar-check-line"></i> Book Now
+      </a>
+
+      <button class="navbar__hamburger" aria-label="Toggle menu">
+        <span class="navbar__hamburger-line"></span>
+        <span class="navbar__hamburger-line"></span>
+        <span class="navbar__hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="navbar__mobile-menu">
+      <a href="index.html" class="navbar__mobile-link">Home</a>
+      <a href="about.html" class="navbar__mobile-link">About</a>
+      <a href="gallery.html" class="navbar__mobile-link">Hajj</a>
+      <a href="gallery.html" class="navbar__mobile-link">Umrah</a>
+      <a href="gallery.html" class="navbar__mobile-link">Gallery</a>
+      <a href="contact.html" class="navbar__mobile-link">Contact</a>
+      <a href="booking.html" class="navbar__cta"><i class="ri-calendar-check-line"></i> Book Now</a>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HERO ========== -->
+  <section class="page-hero">
+    <div class="page-hero__bg" style="background-image: url('assets/images/pattern-bg.jpg'); opacity: 0.15;"></div>
+    <div class="page-hero__overlay" style="background: linear-gradient(135deg, rgba(10,61,46,0.92) 0%, rgba(11,17,32,0.95) 100%);"></div>
+    <div class="hero__particles"></div>
+    <div class="page-hero__content">
+      <h1 class="page-hero__title" data-aos="fade-up">Book Your <span class="highlight">Journey</span></h1>
+      <div class="page-hero__breadcrumb" data-aos="fade-up" data-aos-delay="100">
+        <a href="index.html">Home</a>
+        <span class="separator">/</span>
+        <span>Booking</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BOOKING FORM SECTION ========== -->
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="booking-form" data-aos="fade-up" data-aos-duration="800">
+
+        <!-- Step Indicators -->
+        <div class="booking-steps">
+          <div class="booking-step active">
+            <div class="booking-step__number">1</div>
+            <div class="booking-step__label">Select Package</div>
+          </div>
+          <div class="booking-step-connector"></div>
+          <div class="booking-step">
+            <div class="booking-step__number">2</div>
+            <div class="booking-step__label">Personal Info</div>
+          </div>
+          <div class="booking-step-connector"></div>
+          <div class="booking-step">
+            <div class="booking-step__number">3</div>
+            <div class="booking-step__label">Travel Details</div>
+          </div>
+          <div class="booking-step-connector"></div>
+          <div class="booking-step">
+            <div class="booking-step__number">4</div>
+            <div class="booking-step__label">Review & Confirm</div>
+          </div>
+        </div>
+
+        <!-- Form Panels Container -->
+        <div class="booking-form__content">
+
+          <!-- ===== PANEL 1: Package Selection ===== -->
+          <div class="form-panel active">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <h3 class="panel-title">Select Your Package</h3>
+            <p class="panel-subtitle">Choose the sacred journey that calls to your heart. Each package is crafted for a deeply spiritual and comfortable experience.</p>
+
+            <div class="package-select__grid">
+              <!-- Umrah Package -->
+              <div class="package-select-card" data-package="umrah" data-price="4200" data-duration="7 Days / 6 Nights">
+                <div class="package-select-card__check"><i class="ri-check-line"></i></div>
+                <div class="package-select-card__icon"><i class="ri-moon-line"></i></div>
+                <div class="package-select-card__name">Umrah</div>
+                <div class="package-select-card__price">$4,200</div>
+                <div class="package-select-card__duration">7 Days / 6 Nights</div>
+                <ul class="package-select-card__features">
+                  <li><i class="ri-check-line"></i> 5-Star Hotel near Haram</li>
+                  <li><i class="ri-check-line"></i> Guided Ziyarat Tours</li>
+                  <li><i class="ri-check-line"></i> Airport Transfers</li>
+                  <li><i class="ri-check-line"></i> Visa Processing</li>
+                  <li><i class="ri-check-line"></i> Daily Breakfast & Dinner</li>
+                </ul>
+              </div>
+
+              <!-- Hajj Package -->
+              <div class="package-select-card" data-package="hajj" data-price="8500" data-duration="15 Days / 14 Nights">
+                <div class="package-select-card__check"><i class="ri-check-line"></i></div>
+                <div class="package-select-card__icon"><i class="ri-kaaba-line"></i></div>
+                <div class="package-select-card__name">Hajj</div>
+                <div class="package-select-card__price">$8,500</div>
+                <div class="package-select-card__duration">15 Days / 14 Nights</div>
+                <ul class="package-select-card__features">
+                  <li><i class="ri-check-line"></i> Premium Mina & Arafat Camps</li>
+                  <li><i class="ri-check-line"></i> Scholar-Led Guidance</li>
+                  <li><i class="ri-check-line"></i> All Meals Included</li>
+                  <li><i class="ri-check-line"></i> Multi-City Accommodation</li>
+                  <li><i class="ri-check-line"></i> 24/7 Support Staff</li>
+                </ul>
+              </div>
+
+              <!-- Custom Package -->
+              <div class="package-select-card" data-package="custom" data-price="5500" data-duration="Flexible">
+                <div class="package-select-card__check"><i class="ri-check-line"></i></div>
+                <div class="package-select-card__icon"><i class="ri-settings-4-line"></i></div>
+                <div class="package-select-card__name">Custom</div>
+                <div class="package-select-card__price">$5,500</div>
+                <div class="package-select-card__duration">Flexible Duration</div>
+                <ul class="package-select-card__features">
+                  <li><i class="ri-check-line"></i> Tailor-Made Itinerary</li>
+                  <li><i class="ri-check-line"></i> Choose Your Hotels</li>
+                  <li><i class="ri-check-line"></i> Private Transport</li>
+                  <li><i class="ri-check-line"></i> Personal Guide Option</li>
+                  <li><i class="ri-check-line"></i> Group Discounts Available</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== PANEL 2: Personal Info ===== -->
+          <div class="form-panel">
+            <h3 class="panel-title">Personal Information</h3>
+            <p class="panel-subtitle">Please provide your details so we can prepare your booking and travel documents accurately.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-group__label">Full Name <span class="required">*</span></label>
+                <input type="text" id="fullName" class="form-group__input form-group__input--gold" placeholder="Enter your full name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-group__label">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" class="form-group__input form-group__input--gold" placeholder="your@email.com" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-group__label">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" class="form-group__input form-group__input--gold" placeholder="+1 (234) 567-890" required>
+              </div>
+              <div class="form-group">
+                <label class="form-group__label">Nationality <span class="required">*</span></label>
+                <select id="nationality" class="form-group__input form-group__input--gold form-group__select" required>
+                  <option value="">Select Nationality</option>
+                  <option value="United States">United States</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Malaysia">Malaysia</option>
+                  <option value="Indonesia">Indonesia</option>
+                  <option value="Pakistan">Pakistan</option>
+                  <option value="India">India</option>
+                  <option value="Turkey">Turkey</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="Egypt">Egypt</option>
+                  <option value="Nigeria">Nigeria</option>
+                  <option value="South Africa">South Africa</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== PANEL 3: Travel Details ===== -->
+          <div class="form-panel">
+            <h3 class="panel-title">Travel Details</h3>
+            <p class="panel-subtitle">Tell us about your travel preferences so we can tailor the perfect experience for you.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-group__label">Departure Date <span class="required">*</span></label>
+                <input type="date" id="departureDate" class="form-group__input form-group__input--gold" required>
+              </div>
+              <div class="form-group">
+                <label class="form-group__label">Return Date <span class="required">*</span></label>
+                <input type="date" id="returnDate" class="form-group__input form-group__input--gold" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-group__label">Number of Travelers <span class="required">*</span></label>
+                <select id="travelers" class="form-group__input form-group__input--gold form-group__select" required>
+                  <option value="">Select Travelers</option>
+                  <option value="1">1 Traveler</option>
+                  <option value="2">2 Travelers</option>
+                  <option value="3">3 Travelers</option>
+                  <option value="4">4 Travelers</option>
+                  <option value="5">5 Travelers</option>
+                  <option value="6+">6+ Travelers</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-group__label">Room Type <span class="required">*</span></label>
+                <select id="roomType" class="form-group__input form-group__input--gold form-group__select" required>
+                  <option value="">Select Room Type</option>
+                  <option value="Single Room">Single Room</option>
+                  <option value="Double Room">Double Room</option>
+                  <option value="Triple Room">Triple Room</option>
+                  <option value="Family Suite">Family Suite</option>
+                  <option value="Deluxe Suite">Deluxe Suite</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-group__label">Special Requests</label>
+              <textarea id="specialRequests" class="form-group__textarea" placeholder="Any dietary requirements, accessibility needs, or special requests for your journey..."></textarea>
+            </div>
+          </div>
+
+          <!-- ===== PANEL 4: Review & Confirm ===== -->
+          <div class="form-panel">
+            <h3 class="panel-title">Review & Confirm</h3>
+            <p class="panel-subtitle">Please carefully review all the details below before confirming your sacred journey booking.</p>
+
+            <div class="review-section">
+              <!-- Package Summary -->
+              <div class="review-section__group">
+                <div class="review-section__group-title">Package Details</div>
+                <div class="review-item">
+                  <span class="review-item__label">Package Type</span>
+                  <span class="review-item__value" id="reviewPackage">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Duration</span>
+                  <span class="review-item__value" id="reviewDuration">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Price Per Person</span>
+                  <span class="review-item__value" id="reviewPrice">—</span>
+                </div>
+              </div>
+
+              <!-- Personal Info -->
+              <div class="review-section__group">
+                <div class="review-section__group-title">Personal Information</div>
+                <div class="review-item">
+                  <span class="review-item__label">Full Name</span>
+                  <span class="review-item__value" id="reviewName">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Email</span>
+                  <span class="review-item__value" id="reviewEmail">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Phone</span>
+                  <span class="review-item__value" id="reviewPhone">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Nationality</span>
+                  <span class="review-item__value" id="reviewNationality">—</span>
+                </div>
+              </div>
+
+              <!-- Travel Details -->
+              <div class="review-section__group">
+                <div class="review-section__group-title">Travel Details</div>
+                <div class="review-item">
+                  <span class="review-item__label">Departure Date</span>
+                  <span class="review-item__value" id="reviewDeparture">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Return Date</span>
+                  <span class="review-item__value" id="reviewReturn">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Number of Travelers</span>
+                  <span class="review-item__value" id="reviewTravelers">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Room Type</span>
+                  <span class="review-item__value" id="reviewRoom">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Special Requests</span>
+                  <span class="review-item__value" id="reviewRequests">—</span>
+                </div>
+              </div>
+
+              <!-- Total -->
+              <div class="review-item review-item--total">
+                <span class="review-item__label" style="font-weight: 700; color: var(--text-dark);">Estimated Total</span>
+                <span class="review-item__value review-item__value--gold" id="reviewTotal">—</span>
+              </div>
+            </div>
+
+            <!-- Terms -->
+            <div style="margin-top: var(--space-xl); padding: var(--space-lg); background: var(--cream); border-radius: var(--radius-md); border: 1px solid var(--border);">
+              <label style="display: flex; align-items: flex-start; gap: var(--space-md); cursor: pointer;">
+                <input type="checkbox" id="termsCheck" style="margin-top: 4px; accent-color: var(--gold); width: 18px; height: 18px;">
+                <span style="font-size: 0.9rem; color: var(--text-body); line-height: 1.6;">I agree to the <a href="#" style="color: var(--gold); text-decoration: underline;">Terms & Conditions</a> and <a href="#" style="color: var(--gold); text-decoration: underline;">Privacy Policy</a>. I understand that a deposit will be required to secure my booking and that the Al-Noor Travels team will contact me within 24 hours to finalize the arrangements.</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Booking Success (hidden initially) -->
+        <div class="booking-success" style="display: none;">
+          <div class="booking-success__icon"><i class="ri-check-line"></i></div>
+          <h2 class="booking-success__title">Booking Confirmed!</h2>
+          <p class="booking-success__text">Alhamdulillah! Your sacred journey has been booked successfully. Our team will reach out to you within 24 hours with a detailed itinerary and next steps.</p>
+          <div class="booking-success__ref">
+            <div class="booking-success__ref-label">Booking Reference</div>
+            <div class="booking-success__ref-number" id="bookingRef">ANT-000000</div>
+          </div>
+          <div style="display: flex; gap: var(--space-lg); justify-content: center; flex-wrap: wrap;">
+            <a href="index.html" class="btn btn--primary btn--lg"><i class="ri-home-line"></i> Back to Home</a>
+            <a href="contact.html" class="btn btn--secondary btn--lg"><i class="ri-phone-line"></i> Contact Us</a>
+          </div>
+        </div>
+
+        <!-- Confetti Container -->
+        <div class="confetti-container"></div>
+
+        <!-- Form Navigation -->
+        <div class="form-actions">
+          <button class="btn btn--secondary booking-form__prev" style="display: none;">
+            <i class="ri-arrow-left-line"></i> Previous
+          </button>
+          <div style="flex:1;"></div>
+          <button class="btn btn--primary booking-form__next">
+            Next <i class="ri-arrow-right-line"></i>
+          </button>
+          <button class="btn btn--primary btn--glow booking-form__submit" style="display: none;">
+            <i class="ri-check-line"></i> Confirm Booking
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY BOOK WITH US ========== -->
+  <section class="section section--cream" data-reveal>
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge"><i class="ri-shield-star-line"></i> Why Al-Noor</div>
+        <h2 class="section-title">Why Book With <span class="highlight">Us</span></h2>
+        <p class="section-subtitle">We take care of every detail so you can focus entirely on your spiritual journey.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl);">
+        <div style="text-align: center; padding: var(--space-2xl); background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); transition: all var(--trans-base);" data-aos="fade-up" data-aos-delay="0"
+          onmouseenter="this.style.transform='translateY(-6px)'; this.style.boxShadow='var(--shadow-lg)'; this.style.borderColor='rgba(197,165,90,0.3)'"
+          onmouseleave="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='var(--border)'">
+          <div style="width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); font-size: 1.5rem; background: linear-gradient(135deg, rgba(197,165,90,0.12), rgba(197,165,90,0.04)); color: var(--gold);">
+            <i class="ri-shield-check-line"></i>
+          </div>
+          <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Licensed & Certified</h4>
+          <p style="font-size: 0.9rem; color: var(--text-light); line-height: 1.7;">Fully licensed by the Saudi Ministry of Hajj & Umrah with IATA certification for your complete peace of mind.</p>
+        </div>
+        <div style="text-align: center; padding: var(--space-2xl); background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); transition: all var(--trans-base);" data-aos="fade-up" data-aos-delay="100"
+          onmouseenter="this.style.transform='translateY(-6px)'; this.style.boxShadow='var(--shadow-lg)'; this.style.borderColor='rgba(197,165,90,0.3)'"
+          onmouseleave="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='var(--border)'">
+          <div style="width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); font-size: 1.5rem; background: linear-gradient(135deg, rgba(197,165,90,0.12), rgba(197,165,90,0.04)); color: var(--gold);">
+            <i class="ri-customer-service-2-line"></i>
+          </div>
+          <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">24/7 Support</h4>
+          <p style="font-size: 0.9rem; color: var(--text-light); line-height: 1.7;">Our dedicated team is available around the clock, from your first inquiry to your safe return home.</p>
+        </div>
+        <div style="text-align: center; padding: var(--space-2xl); background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border); transition: all var(--trans-base);" data-aos="fade-up" data-aos-delay="200"
+          onmouseenter="this.style.transform='translateY(-6px)'; this.style.boxShadow='var(--shadow-lg)'; this.style.borderColor='rgba(197,165,90,0.3)'"
+          onmouseleave="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='var(--border)'">
+          <div style="width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); font-size: 1.5rem; background: linear-gradient(135deg, rgba(197,165,90,0.12), rgba(197,165,90,0.04)); color: var(--gold);">
+            <i class="ri-refund-2-line"></i>
+          </div>
+          <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Flexible Cancellation</h4>
+          <p style="font-size: 0.9rem; color: var(--text-light); line-height: 1.7;">Plans change — we understand. Our flexible cancellation policy and travel insurance options protect your investment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__pattern"></div>
+    <div class="container">
+      <div class="footer__main">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <span class="footer__logo-icon">
+              <svg viewBox="0 0 42 42" fill="none">
+                <circle cx="21" cy="21" r="20" stroke="#C5A55A" stroke-width="1.5"/>
+                <path d="M21 6C14 6 9 12 9 18C9 24 14 30 21 30C16 26 14 22 14 18C14 14 16 10 21 6Z" fill="#C5A55A"/>
+                <circle cx="24" cy="14" r="2" fill="#C5A55A"/>
+              </svg>
+            </span>
+            <span class="footer__logo-text">Al-<span>Noor</span> Travels</span>
+          </div>
+          <p class="footer__desc">Your trusted partner for Hajj & Umrah pilgrimages since 2005. Providing premium spiritual journeys with unwavering dedication.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+            <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+          </div>
+        </div>
+        <div class="footer__column">
+          <h4 class="footer__column-title">Quick Links</h4>
+          <div class="footer__links">
+            <a href="index.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Home</a>
+            <a href="about.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> About Us</a>
+            <a href="gallery.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Hajj Packages</a>
+            <a href="gallery.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Umrah Packages</a>
+          </div>
+        </div>
+        <div class="footer__column">
+          <h4 class="footer__column-title">Services</h4>
+          <div class="footer__links">
+            <a href="gallery.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Premium Hajj</a>
+            <a href="gallery.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Deluxe Umrah</a>
+            <a href="booking.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Book Online</a>
+            <a href="contact.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Visa Assistance</a>
+          </div>
+        </div>
+        <div class="footer__column">
+          <h4 class="footer__column-title">Contact</h4>
+          <div class="footer__links">
+            <a href="tel:+1234567890" class="footer__link"><i class="ri-phone-line"></i> +1 (234) 567-890</a>
+            <a href="mailto:info@alnoortravels.com" class="footer__link"><i class="ri-mail-line"></i> info@alnoortravels.com</a>
+            <a href="#" class="footer__link"><i class="ri-map-pin-line"></i> 123 Islamic Center Blvd</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__bottom-inner">
+          <p class="footer__copyright">&copy; 2025 <a href="index.html">Al-Noor Travels</a>. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button class="back-to-top" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+  <!-- ========== WHATSAPP ========== -->
+  <a href="https://wa.me/1234567890" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span class="whatsapp-btn__pulse"></span><i class="ri-whatsapp-line"></i>
+  </a>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Main JS (handles preloader, navbar, scroll, back-to-top, etc.) -->
+  <script src="js/main.js"></script>
+
+  <!-- Booking Form Logic -->
+  <script>
+  (function() {
+    'use strict';
+
+    var form = document.querySelector('.booking-form');
+    if (!form) return;
+
+    var panels = form.querySelectorAll('.form-panel');
+    var steps = form.querySelectorAll('.booking-step');
+    var connectors = form.querySelectorAll('.booking-step-connector');
+    var prevBtn = form.querySelector('.booking-form__prev');
+    var nextBtn = form.querySelector('.booking-form__next');
+    var submitBtn = form.querySelector('.booking-form__submit');
+    var formContent = form.querySelector('.booking-form__content');
+    var formActions = form.querySelector('.form-actions');
+    var successSection = form.querySelector('.booking-success');
+
+    var currentStep = 1;
+    var totalSteps = panels.length;
+
+    /* ---- UPDATE UI ---- */
+    function updateUI() {
+      // Panels
+      panels.forEach(function(panel, i) {
+        panel.classList.toggle('active', i === currentStep - 1);
+      });
+
+      // Steps
+      steps.forEach(function(step, i) {
+        step.classList.remove('active', 'completed');
+        if (i === currentStep - 1) step.classList.add('active');
+        if (i < currentStep - 1) step.classList.add('completed');
+      });
+
+      // Connectors
+      connectors.forEach(function(conn, i) {
+        conn.classList.toggle('active', i < currentStep - 1);
+      });
+
+      // Buttons
+      if (prevBtn) prevBtn.style.display = currentStep === 1 ? 'none' : '';
+      if (nextBtn) nextBtn.style.display = currentStep >= totalSteps ? 'none' : '';
+      if (submitBtn) submitBtn.style.display = currentStep === totalSteps ? '' : 'none';
+
+      // Populate review panel on step 4
+      if (currentStep === totalSteps) {
+        populateReview();
+      }
+    }
+
+    /* ---- POPULATE REVIEW ---- */
+    function populateReview() {
+      var selectedCard = form.querySelector('.package-select-card.selected');
+      var packageName = selectedCard ? selectedCard.dataset.package : '—';
+      var packageDuration = selectedCard ? selectedCard.dataset.duration : '—';
+      var packagePrice = selectedCard ? selectedCard.dataset.price : '0';
+
+      // Capitalize package name
+      var displayName = packageName.charAt(0).toUpperCase() + packageName.slice(1);
+
+      document.getElementById('reviewPackage').textContent = displayName;
+      document.getElementById('reviewDuration').textContent = packageDuration;
+      document.getElementById('reviewPrice').textContent = '$' + Number(packagePrice).toLocaleString();
+
+      document.getElementById('reviewName').textContent = document.getElementById('fullName').value || '—';
+      document.getElementById('reviewEmail').textContent = document.getElementById('email').value || '—';
+      document.getElementById('reviewPhone').textContent = document.getElementById('phone').value || '—';
+      document.getElementById('reviewNationality').textContent = document.getElementById('nationality').value || '—';
+
+      var depDate = document.getElementById('departureDate').value;
+      var retDate = document.getElementById('returnDate').value;
+      document.getElementById('reviewDeparture').textContent = depDate ? formatDate(depDate) : '—';
+      document.getElementById('reviewReturn').textContent = retDate ? formatDate(retDate) : '—';
+
+      var travelersVal = document.getElementById('travelers').value;
+      document.getElementById('reviewTravelers').textContent = travelersVal ? travelersVal + (travelersVal === '1' ? ' Traveler' : ' Travelers') : '—';
+      document.getElementById('reviewRoom').textContent = document.getElementById('roomType').value || '—';
+
+      var specialReqs = document.getElementById('specialRequests').value;
+      document.getElementById('reviewRequests').textContent = specialReqs || 'None';
+
+      // Calculate total
+      var numTravelers = parseInt(travelersVal) || 1;
+      if (travelersVal === '6+') numTravelers = 6;
+      var total = Number(packagePrice) * numTravelers;
+      document.getElementById('reviewTotal').textContent = '$' + total.toLocaleString();
+    }
+
+    function formatDate(dateStr) {
+      var d = new Date(dateStr + 'T00:00:00');
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      return d.toLocaleDateString('en-US', options);
+    }
+
+    /* ---- VALIDATE CURRENT STEP ---- */
+    function validateCurrentStep() {
+      var currentPanel = panels[currentStep - 1];
+      if (!currentPanel) return true;
+
+      var isValid = true;
+
+      // Step 1: require package selection
+      if (currentStep === 1) {
+        var selectedPackage = form.querySelector('.package-select-card.selected');
+        if (!selectedPackage) {
+          isValid = false;
+          // Shake the cards briefly
+          var cards = form.querySelectorAll('.package-select-card');
+          cards.forEach(function(card) {
+            card.style.animation = 'none';
+            card.offsetHeight; // trigger reflow
+            card.style.animation = 'shakeCard 0.4s ease';
+          });
+        }
+      }
+
+      // Validate required fields
+      var requiredFields = currentPanel.querySelectorAll('[required]');
+      requiredFields.forEach(function(field) {
+        var value = field.value.trim();
+        var formGroup = field.closest('.form-group');
+
+        // Remove previous error
+        field.classList.remove('error', 'invalid');
+        if (formGroup) {
+          var existingError = formGroup.querySelector('.form-group__error');
+          if (existingError) existingError.remove();
+        }
+
+        if (!value) {
+          isValid = false;
+          field.classList.add('error', 'invalid');
+          field.style.borderColor = '#dc2626';
+          showFieldError(field, 'This field is required');
+        } else if (field.type === 'email' && !isValidEmail(value)) {
+          isValid = false;
+          field.classList.add('error', 'invalid');
+          field.style.borderColor = '#dc2626';
+          showFieldError(field, 'Please enter a valid email address');
+        } else {
+          field.style.borderColor = '';
+        }
+      });
+
+      // Step 4: require terms checkbox
+      if (currentStep === 4) {
+        var termsCheck = document.getElementById('termsCheck');
+        if (termsCheck && !termsCheck.checked) {
+          isValid = false;
+          termsCheck.parentElement.style.outline = '2px solid #dc2626';
+          termsCheck.parentElement.style.borderRadius = 'var(--radius-md)';
+          setTimeout(function() {
+            termsCheck.parentElement.style.outline = '';
+          }, 2000);
+        }
+      }
+
+      // Step 3: validate return date is after departure
+      if (currentStep === 3) {
+        var dep = document.getElementById('departureDate').value;
+        var ret = document.getElementById('returnDate').value;
+        if (dep && ret && new Date(ret) <= new Date(dep)) {
+          isValid = false;
+          var retField = document.getElementById('returnDate');
+          retField.classList.add('error', 'invalid');
+          retField.style.borderColor = '#dc2626';
+          showFieldError(retField, 'Return date must be after departure date');
+        }
+      }
+
+      return isValid;
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function showFieldError(field, message) {
+      var formGroup = field.closest('.form-group');
+      if (!formGroup) return;
+      var errorEl = document.createElement('span');
+      errorEl.className = 'form-group__error';
+      errorEl.textContent = message;
+      formGroup.appendChild(errorEl);
+    }
+
+    // Clear errors on input
+    form.addEventListener('input', function(e) {
+      var field = e.target;
+      if (field.classList.contains('error') || field.classList.contains('invalid')) {
+        field.classList.remove('error', 'invalid');
+        field.style.borderColor = '';
+        var formGroup = field.closest('.form-group');
+        if (formGroup) {
+          var errorEl = formGroup.querySelector('.form-group__error');
+          if (errorEl) errorEl.remove();
+        }
+      }
+    });
+
+    /* ---- NEXT BUTTON ---- */
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        if (!validateCurrentStep()) return;
+        if (currentStep < totalSteps) {
+          currentStep++;
+          updateUI();
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    /* ---- PREVIOUS BUTTON ---- */
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function() {
+        if (currentStep > 1) {
+          currentStep--;
+          updateUI();
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    /* ---- SUBMIT BUTTON ---- */
+    if (submitBtn) {
+      submitBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (!validateCurrentStep()) return;
+
+        // Generate reference number
+        var refNumber = 'ANT-' + Date.now().toString().slice(-6) + Math.floor(Math.random() * 90 + 10);
+        document.getElementById('bookingRef').textContent = refNumber;
+
+        // Hide form content, step indicator, and actions
+        if (formContent) formContent.style.display = 'none';
+        var stepIndicator = form.querySelector('.booking-steps');
+        if (stepIndicator) stepIndicator.style.display = 'none';
+        if (formActions) formActions.style.display = 'none';
+
+        // Show success
+        if (successSection) {
+          successSection.style.display = 'block';
+          successSection.classList.add('active');
+        }
+
+        // Confetti!
+        launchConfetti();
+
+        // Scroll to success
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+
+    /* ---- PACKAGE CARD SELECTION ---- */
+    var packageCards = form.querySelectorAll('.package-select-card');
+    packageCards.forEach(function(card) {
+      card.addEventListener('click', function() {
+        packageCards.forEach(function(c) { c.classList.remove('selected'); });
+        card.classList.add('selected');
+      });
+    });
+
+    /* ---- CONFETTI ---- */
+    function launchConfetti() {
+      var container = form.querySelector('.confetti-container');
+      if (!container) return;
+
+      container.innerHTML = '';
+      var colors = ['#C5A55A', '#D4AF37', '#F0D88A', '#15803D', '#0D4F3C', '#B76E79', '#FBBF24'];
+
+      for (var i = 0; i < 60; i++) {
+        var piece = document.createElement('div');
+        piece.classList.add('confetti-piece');
+        var color = colors[Math.floor(Math.random() * colors.length)];
+        var left = Math.random() * 100;
+        var delay = Math.random() * 1;
+        var drift = (Math.random() - 0.5) * 200;
+        var size = Math.random() * 8 + 4;
+        var shape = Math.random() > 0.5 ? '50%' : '0';
+
+        piece.style.cssText =
+          'left:' + left + '%;' +
+          'width:' + size + 'px;' +
+          'height:' + size + 'px;' +
+          'background:' + color + ';' +
+          'border-radius:' + shape + ';' +
+          '--drift:' + drift + 'px;' +
+          'animation-delay:' + delay + 's;';
+
+        container.appendChild(piece);
+      }
+
+      setTimeout(function() { container.innerHTML = ''; }, 4000);
+    }
+
+    /* ---- SHAKE ANIMATION ---- */
+    var shakeStyle = document.createElement('style');
+    shakeStyle.textContent = '@keyframes shakeCard { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }';
+    document.head.appendChild(shakeStyle);
+
+    /* ---- SET MIN DATE FOR DEPARTURE ---- */
+    var today = new Date().toISOString().split('T')[0];
+    var depInput = document.getElementById('departureDate');
+    var retInput = document.getElementById('returnDate');
+    if (depInput) depInput.setAttribute('min', today);
+    if (depInput) {
+      depInput.addEventListener('change', function() {
+        if (retInput) retInput.setAttribute('min', depInput.value);
+      });
+    }
+
+    /* ---- INIT ---- */
+    updateUI();
+  })();
+  </script>
+
+</body>
+</html>

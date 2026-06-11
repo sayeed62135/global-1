@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Al-Noor Travels Umrah Packages - Premium Umrah pilgrimage packages with expert guidance, luxury accommodations, and seamless arrangements for your sacred journey.">
+  <meta name="keywords" content="Umrah, Omrah, Pilgrimage, Makkah, Madinah, Al-Noor Travels, Islamic Travel, Umrah Packages">
+  <meta name="author" content="Al-Noor Travels">
+  <title>Umrah Packages | Al-Noor Travels</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+  <!-- Remix Icon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Page-Specific Styles -->
+  <style>
+    /* Page Hero - 50vh variant */
+    .page-hero {
+      position: relative;
+      min-height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: var(--night);
+    }
+
+    .page-hero .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: transform 8s ease;
+    }
+
+    .page-hero:hover .hero__bg {
+      transform: scale(1.03);
+    }
+
+    .page-hero .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10,61,46,0.88) 0%, rgba(11,17,32,0.85) 100%);
+      z-index: 1;
+    }
+
+    .page-hero .hero__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: var(--space-4xl) 0 var(--space-3xl);
+    }
+
+    .page-hero__title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: var(--space-lg);
+      line-height: 1.2;
+    }
+
+    .page-hero__title .highlight {
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-hero__breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .page-hero__breadcrumb a {
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .page-hero__breadcrumb a:hover {
+      color: var(--gold-bright);
+    }
+
+    .page-hero__breadcrumb .separator {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .page-hero__breadcrumb .current {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* Umrah Steps Section */
+    .umrah-steps {
+      background: var(--grad-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .umrah-steps::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(197,165,90,0.3), transparent);
+    }
+
+    .umrah-steps::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(197,165,90,0.3), transparent);
+    }
+
+    .steps__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xl);
+      position: relative;
+    }
+
+    .steps__grid::before {
+      content: '';
+      position: absolute;
+      top: 50px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(197,165,90,0.25), rgba(197,165,90,0.25), transparent);
+      z-index: 0;
+    }
+
+    .step-card {
+      text-align: center;
+      padding: var(--space-2xl) var(--space-lg);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(197,165,90,0.12);
+      border-radius: var(--radius-lg);
+      position: relative;
+      z-index: 1;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .step-card:hover {
+      border-color: rgba(197,165,90,0.35);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(197,165,90,0.12);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .step-card__number {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--grad-gold);
+      color: var(--night);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-lg);
+      box-shadow: 0 4px 20px rgba(197,165,90,0.3);
+    }
+
+    .step-card__icon {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: var(--space-md);
+      display: block;
+    }
+
+    .step-card__title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card__arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: var(--space-md);
+      direction: rtl;
+    }
+
+    .step-card__desc {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .steps__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .steps__grid::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .steps__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== PRELOADER ========== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__crescent">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 10C30 10 14 26 14 46C14 66 30 82 50 82C36 82 24 70 24 46C24 22 36 10 50 10Z" fill="url(#crescentGrad)" />
+          <defs><linearGradient id="crescentGrad" x1="14" y1="10" x2="50" y2="82"><stop stop-color="#F0D88A"/><stop offset="1" stop-color="#C5A55A"/></linearGradient></defs>
+        </svg>
+        <div class="preloader__ring"></div>
+        <div class="preloader__ring preloader__ring--outer"></div>
+      </div>
+      <div class="preloader__text">AL-NOOR</div>
+      <div class="preloader__arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="preloader__bar">
+        <div class="preloader__bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-icon">
+          <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="21" cy="21" r="20" stroke="#C5A55A" stroke-width="1.5"/>
+            <path d="M21 6C14 6 9 12 9 18C9 24 14 30 21 30C16 26 14 22 14 18C14 14 16 10 21 6Z" fill="#C5A55A"/>
+            <circle cx="24" cy="14" r="2" fill="#C5A55A"/>
+          </svg>
+        </span>
+        <span class="navbar__logo-text">Al-<span>Noor</span> Travels</span>
+      </a>
+
+      <div class="navbar__links">
+        <a href="index.html" class="navbar__link">Home</a>
+        <a href="hajj.html" class="navbar__link">Hajj</a>
+        <a href="omrah.html" class="navbar__link active">Umrah</a>
+        <a href="about.html" class="navbar__link">About</a>
+        <a href="gallery.html" class="navbar__link">Gallery</a>
+        <a href="contact.html" class="navbar__link">Contact</a>
+      </div>
+
+      <a href="booking.html" class="navbar__cta">
+        <i class="ri-calendar-check-line"></i> Book Now
+      </a>
+
+      <button class="navbar__hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="navbar__mobile-menu">
+      <a href="index.html" class="navbar__mobile-link">Home</a>
+      <a href="hajj.html" class="navbar__mobile-link">Hajj</a>
+      <a href="omrah.html" class="navbar__mobile-link active">Umrah</a>
+      <a href="about.html" class="navbar__mobile-link">About</a>
+      <a href="gallery.html" class="navbar__mobile-link">Gallery</a>
+      <a href="contact.html" class="navbar__mobile-link">Contact</a>
+      <a href="booking.html" class="navbar__mobile-link">Book Now</a>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HERO ========== -->
+  <section class="page-hero">
+    <div class="hero__bg" style="background-image: url('assets/images/umrah-packages.jpg');"></div>
+    <div class="hero__overlay"></div>
+
+    <div class="hero__particles">
+      <span class="hero__particle" style="--dur:7s;--del:0s;--drift:30px;width:4px;height:4px;left:10%;bottom:5%;"></span>
+      <span class="hero__particle" style="--dur:9s;--del:0.5s;--drift:-20px;width:3px;height:3px;left:20%;bottom:10%;"></span>
+      <span class="hero__particle" style="--dur:6s;--del:1s;--drift:40px;width:5px;height:5px;left:30%;bottom:2%;"></span>
+      <span class="hero__particle" style="--dur:10s;--del:0.3s;--drift:-35px;width:3px;height:3px;left:40%;bottom:8%;"></span>
+      <span class="hero__particle" style="--dur:8s;--del:1.5s;--drift:25px;width:4px;height:4px;left:50%;bottom:3%;"></span>
+      <span class="hero__particle" style="--dur:7.5s;--del:0.8s;--drift:-15px;width:6px;height:6px;left:60%;bottom:12%;"></span>
+      <span class="hero__particle" style="--dur:11s;--del:2s;--drift:45px;width:3px;height:3px;left:70%;bottom:6%;"></span>
+      <span class="hero__particle" style="--dur:8.5s;--del:0.2s;--drift:-28px;width:5px;height:5px;left:80%;bottom:15%;"></span>
+      <span class="hero__particle" style="--dur:9.5s;--del:1.2s;--drift:18px;width:4px;height:4px;left:90%;bottom:4%;"></span>
+    </div>
+
+    <div class="hero__content" data-aos="fade-up" data-aos-duration="1000">
+      <div class="hero__arabic" style="margin-bottom: 1rem;">لَبَّيْكَ اللَّهُمَّ عُمْرَةً</div>
+      <h1 class="page-hero__title">Umrah <span class="highlight">Packages</span></h1>
+      <div class="page-hero__breadcrumb">
+        <a href="index.html"><i class="ri-home-4-line"></i> Home</a>
+        <span class="separator"><i class="ri-arrow-right-s-line"></i></span>
+        <span class="current">Umrah Packages</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FILTER BAR ========== -->
+  <div class="container">
+    <div class="filter-bar reveal" data-aos="fade-up" data-aos-delay="200">
+      <button class="filter-btn active" data-filter="all">All Packages</button>
+      <button class="filter-btn" data-filter="economy">Economy</button>
+      <button class="filter-btn" data-filter="premium">Premium</button>
+      <button class="filter-btn" data-filter="vip">VIP</button>
+    </div>
+  </div>
+
+  <!-- ========== PACKAGES SECTION ========== -->
+  <section class="section section--cream" id="packages">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge"><i class="ri-gift-2-line"></i> Umrah Packages</div>
+        <h2 class="section-title">Curated <span class="highlight">Umrah</span> Experiences</h2>
+        <p class="section-subtitle">Choose from our carefully designed Umrah packages that combine spiritual depth with premium comfort for an unforgettable pilgrimage to the Holy Kaaba.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="packages__grid stagger-children reveal">
+
+        <!-- Economy Umrah -->
+        <div class="package-card" data-category="economy" data-aos="fade-up" data-aos-delay="0">
+          <div class="package-card__badge">Economy</div>
+          <div class="package-card__image">
+            <img src="assets/images/umrah-packages.jpg" alt="Economy Umrah Package - Makkah" loading="lazy">
+            <div class="package-card__image-overlay"></div>
+            <div class="package-card__price">
+              <div class="package-card__price-amount">$2,499</div>
+              <div class="package-card__price-period">per person</div>
+            </div>
+          </div>
+          <div class="package-card__body">
+            <h3 class="package-card__name">Economy Umrah</h3>
+            <div class="package-card__duration"><i class="ri-time-line"></i> 7 Days / 6 Nights</div>
+            <div class="package-card__features">
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> 3-Star Hotel near Haram</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Shared AC Transport</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Guided Umrah Rituals</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Breakfast & Dinner Included</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Airport Meet & Assist</div>
+            </div>
+            <div class="package-card__footer">
+              <a href="booking.html" class="btn btn--green btn--sm"><i class="ri-arrow-right-line"></i> Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standard Umrah -->
+        <div class="package-card" data-category="economy" data-aos="fade-up" data-aos-delay="100">
+          <div class="package-card__badge">Standard</div>
+          <div class="package-card__image">
+            <img src="assets/images/hero-madinah.jpg" alt="Standard Umrah Package - Madinah" loading="lazy">
+            <div class="package-card__image-overlay"></div>
+            <div class="package-card__price">
+              <div class="package-card__price-amount">$3,999</div>
+              <div class="package-card__price-period">per person</div>
+            </div>
+          </div>
+          <div class="package-card__body">
+            <h3 class="package-card__name">Standard Umrah</h3>
+            <div class="package-card__duration"><i class="ri-time-line"></i> 10 Days / 9 Nights</div>
+            <div class="package-card__features">
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> 4-Star Hotel near Haram</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Private AC Transport</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Dedicated Scholar Guide</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Buffet Meals Included</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Makkah & Madinah Ziyarat</div>
+            </div>
+            <div class="package-card__footer">
+              <a href="booking.html" class="btn btn--gold btn--sm"><i class="ri-arrow-right-line"></i> Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Premium Umrah -->
+        <div class="package-card" data-category="premium" data-aos="fade-up" data-aos-delay="200">
+          <div class="package-card__badge">Premium</div>
+          <div class="package-card__image">
+            <img src="assets/images/hero-mecca-night.jpg" alt="Premium Umrah Package - Kaaba Night View" loading="lazy">
+            <div class="package-card__image-overlay"></div>
+            <div class="package-card__price">
+              <div class="package-card__price-amount">$6,499</div>
+              <div class="package-card__price-period">per person</div>
+            </div>
+          </div>
+          <div class="package-card__body">
+            <h3 class="package-card__name">Premium Umrah</h3>
+            <div class="package-card__duration"><i class="ri-time-line"></i> 12 Days / 11 Nights</div>
+            <div class="package-card__features">
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> 5-Star Hotel with Haram View</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Private Luxury Transport</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Personal Scholar Guide</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Premium Dining Experience</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Exclusive Ziyarat Tours</div>
+            </div>
+            <div class="package-card__footer">
+              <a href="booking.html" class="btn btn--gold btn--sm"><i class="ri-arrow-right-line"></i> Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIP Umrah -->
+        <div class="package-card" data-category="vip" data-aos="fade-up" data-aos-delay="300">
+          <div class="package-card__badge" style="background: var(--grad-gold); color: var(--night); font-weight: 700;">Most Popular</div>
+          <div class="package-card__image">
+            <img src="assets/images/hajj-packages.jpg" alt="VIP Umrah Package - Luxury Kaaba Experience" loading="lazy">
+            <div class="package-card__image-overlay"></div>
+            <div class="package-card__price">
+              <div class="package-card__price-amount">$11,999</div>
+              <div class="package-card__price-period">per person</div>
+            </div>
+          </div>
+          <div class="package-card__body">
+            <h3 class="package-card__name">VIP Umrah</h3>
+            <div class="package-card__duration"><i class="ri-time-line"></i> 14 Days / 13 Nights</div>
+            <div class="package-card__features">
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> 5-Star Suite with Haram View</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Luxury SUV Transfers</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Private Scholar Companion</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> 24/7 Personal Concierge</div>
+              <div class="package-card__feature"><i class="ri-checkbox-circle-fill"></i> Gourmet Dining & Lounge Access</div>
+            </div>
+            <div class="package-card__footer">
+              <a href="booking.html" class="btn btn--gold btn--sm"><i class="ri-arrow-right-line"></i> Book Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== UMRAH STEPS SECTION ========== -->
+  <section class="section umrah-steps" id="umrah-steps">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge"><i class="ri-compass-3-line"></i> Umrah Guide</div>
+        <h2 class="section-title">Your Umrah <span class="highlight">Journey</span></h2>
+        <p class="section-subtitle">Understand the sacred steps of Umrah — from entering the state of Ihram to completing your pilgrimage with Tahallul. We guide you through every moment.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="steps__grid stagger-children reveal">
+
+        <!-- Step 1: Ihram -->
+        <div class="step-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="step-card__number">1</div>
+          <div class="step-card__icon"><i class="ri-t-shirt-line"></i></div>
+          <h3 class="step-card__title">Ihram</h3>
+          <div class="step-card__arabic">إِحْرَام</div>
+          <p class="step-card__desc">Enter the sacred state of Ihram at the Meeqat, donning the white garments and making the Niyyah (intention) for Umrah. Recite the Talbiyah — Labbaik Allahumma labbaik — as you journey toward Makkah.</p>
+        </div>
+
+        <!-- Step 2: Tawaf -->
+        <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="step-card__number">2</div>
+          <div class="step-card__icon"><i class="ri-refresh-line"></i></div>
+          <h3 class="step-card__title">Tawaf</h3>
+          <div class="step-card__arabic">طَوَاف</div>
+          <p class="step-card__desc">Circle the Holy Kaaba seven times in a counterclockwise direction, beginning at the Black Stone (Hajr al-Aswad). Each circuit is filled with prayer, supplication, and profound connection to the Divine.</p>
+        </div>
+
+        <!-- Step 3: Sa'i -->
+        <div class="step-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="step-card__number">3</div>
+          <div class="step-card__icon"><i class="ri-walk-line"></i></div>
+          <h3 class="step-card__title">Sa'i</h3>
+          <div class="step-card__arabic">سَعْي</div>
+          <p class="step-card__desc">Walk seven times between the hills of Safa and Marwa, commemorating Hajar's desperate search for water for her son Ismail. This act symbolizes perseverance, trust in Allah, and His infinite mercy.</p>
+        </div>
+
+        <!-- Step 4: Tahallul -->
+        <div class="step-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="step-card__number">4</div>
+          <div class="step-card__icon"><i class="ri-scissors-cut-line"></i></div>
+          <h3 class="step-card__title">Tahallul</h3>
+          <div class="step-card__arabic">تَحَلُّل</div>
+          <p class="step-card__desc">Complete your Umrah by shaving the head (for men) or trimming the hair (for women). This act of Tahallul marks the end of the sacred state of Ihram and the completion of your blessed pilgrimage.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DEPARTURE DATES ========== -->
+  <section class="section section--cream" id="departures">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge"><i class="ri-flight-takeoff-line"></i> Upcoming Departures</div>
+        <h2 class="section-title">Umrah <span class="highlight">Departure</span> Dates</h2>
+        <p class="section-subtitle">Secure your place on our upcoming Umrah pilgrimages. Seats are limited and fill quickly — book early to guarantee your spot.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="departures__grid reveal">
+        <div class="departure-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="departure-card__month">Rajab 1447H</div>
+          <div class="departure-card__date">January 15, 2026</div>
+          <div class="departure-card__seats"><i class="ri-user-line"></i> 22 Seats Available</div>
+        </div>
+
+        <div class="departure-card" data-aos="fade-up" data-aos-delay="50">
+          <div class="departure-card__month">Sha'ban 1447H</div>
+          <div class="departure-card__date">February 12, 2026</div>
+          <div class="departure-card__seats"><i class="ri-user-line"></i> 18 Seats Available</div>
+        </div>
+
+        <div class="departure-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="departure-card__month">Ramadan 1447H</div>
+          <div class="departure-card__date">March 10, 2026</div>
+          <div class="departure-card__seats"><i class="ri-fire-line"></i> 6 Seats Left — Almost Full</div>
+        </div>
+
+        <div class="departure-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="departure-card__month">Shawwal 1447H</div>
+          <div class="departure-card__date">April 18, 2026</div>
+          <div class="departure-card__seats"><i class="ri-user-line"></i> 30 Seats Available</div>
+        </div>
+
+        <div class="departure-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="departure-card__month">Dhul Qadah 1447H</div>
+          <div class="departure-card__date">May 15, 2026</div>
+          <div class="departure-card__seats"><i class="ri-user-line"></i> 25 Seats Available</div>
+        </div>
+
+        <div class="departure-card" data-aos="fade-up" data-aos-delay="250">
+          <div class="departure-card__month">Muharram 1448H</div>
+          <div class="departure-card__date">June 27, 2026</div>
+          <div class="departure-card__seats"><i class="ri-fire-line"></i> 10 Seats Left — Filling Fast</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ SECTION ========== -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge"><i class="ri-question-line"></i> Frequently Asked</div>
+        <h2 class="section-title">Umrah <span class="highlight">FAQ</span></h2>
+        <p class="section-subtitle">Find answers to the most common questions about performing Umrah with Al-Noor Travels. We're here to ensure you feel confident and prepared.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="faq-list reveal" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            <span>What is the difference between Umrah and Hajj?</span>
+            <span class="faq-item__icon"><i class="ri-add-line"></i></span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              Umrah is a voluntary pilgrimage to Makkah that can be performed at any time of the year, while Hajj is an obligatory pilgrimage that takes place during specific days of Dhul Hijjah (the 12th Islamic month). Umrah involves fewer rituals — Ihram, Tawaf, Sa'i, and Tahallul — and can be completed in a few hours, whereas Hajj spans 5–6 days with additional rites including standing at Arafat, staying in Mina, and the stoning of the Jamarat. Both are deeply spiritual, but Umrah is often called the "lesser pilgrimage" due to its shorter duration and fewer mandatory rituals.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            <span>Do I need a visa to perform Umrah?</span>
+            <span class="faq-item__icon"><i class="ri-add-line"></i></span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              Yes, all international pilgrims require an Umrah visa to enter Saudi Arabia for pilgrimage. Al-Noor Travels handles the entire visa application process for you as part of every package. You will need a valid passport (at least 6 months validity), passport-sized photographs, and a meningitis vaccination certificate. Our team ensures a smooth, hassle-free visa process with a 99% approval rate. For certain nationalities, Saudi Arabia now offers e-Visa and visa-on-arrival options, which we can advise you on during your consultation.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            <span>What is the best time of year to perform Umrah?</span>
+            <span class="faq-item__icon"><i class="ri-add-line"></i></span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              Umrah can be performed year-round, but the most comfortable times are during the cooler months from November to February (Rabi' al-Awwal through Jumada al-Thani). Ramadan is especially popular as the rewards for Umrah during this blessed month are immense — it is said to be equivalent to performing Hajj with the Prophet ﷺ. However, Ramadan also means larger crowds and higher demand. Al-Noor Travels offers special Ramadan Umrah packages with premium accommodation to ensure comfort even during peak season. We recommend booking 3–4 months in advance for Ramadan and summer departures.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            <span>Are your packages suitable for elderly pilgrims and families with children?</span>
+            <span class="faq-item__icon"><i class="ri-add-line"></i></span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              Absolutely. We design our packages with pilgrims of all ages in mind. For elderly guests, we offer wheelchair assistance, ground-floor hotel rooms, and proximity to the Haram to minimize walking distances. Our Premium and VIP packages include private transport with easy access. For families, we provide connecting rooms, child-friendly meal options, and dedicated family guides who are experienced in assisting children through the Umrah rituals. Our 24/7 concierge team is always available to accommodate any special requirements — just let us know when booking.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            <span>What happens if I need to cancel or change my booking?</span>
+            <span class="faq-item__icon"><i class="ri-add-line"></i></span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              We understand that plans can change unexpectedly. Al-Noor Travels offers flexible cancellation and rescheduling policies. Cancellations made 60+ days before departure receive a full refund minus administrative fees. Cancellations 30–59 days before departure receive a 70% refund. Within 30 days, refunds are subject to hotel and airline policies. You can reschedule your trip to a future departure date at no additional cost if requested 45+ days in advance. We strongly recommend purchasing travel insurance, which we can arrange, for complete peace of mind against unforeseen circumstances.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA SECTION ========== -->
+  <section class="cta" id="cta">
+    <div class="cta__bg" style="background-image: url('assets/images/hero-mecca-night.jpg');"></div>
+    <div class="cta__overlay"></div>
+    <div class="container">
+      <div class="cta__content" data-aos="zoom-in" data-aos-duration="800">
+        <div class="hero__arabic" style="margin-bottom: 1.5rem;">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</div>
+        <h2 class="cta__title">Begin Your <span class="highlight">Sacred Umrah</span> Today</h2>
+        <p class="cta__text">Let us guide your steps to the Holy Kaaba with care, devotion, and the highest standards of service. Your spiritual journey of a lifetime awaits — secure your place now.</p>
+        <div style="display:flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+          <a href="booking.html" class="btn btn--gold btn--lg">
+            <i class="ri-calendar-check-line"></i> Book Your Umrah
+          </a>
+          <a href="contact.html" class="btn btn--outline btn--lg">
+            <i class="ri-phone-line"></i> Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="footer__pattern"></div>
+    <div class="container">
+      <div class="footer__main">
+        <!-- Brand Column -->
+        <div>
+          <a href="index.html" class="navbar__logo" style="margin-bottom: 1.5rem;">
+            <span class="navbar__logo-icon">
+              <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="21" cy="21" r="20" stroke="#C5A55A" stroke-width="1.5"/>
+                <path d="M21 6C14 6 9 12 9 18C9 24 14 30 21 30C16 26 14 22 14 18C14 14 16 10 21 6Z" fill="#C5A55A"/>
+                <circle cx="24" cy="14" r="2" fill="#C5A55A"/>
+              </svg>
+            </span>
+            <span class="navbar__logo-text">Al-<span>Noor</span> Travels</span>
+          </a>
+          <p class="footer__brand-desc">Your trusted partner for Hajj & Umrah pilgrimages since 2009. We craft premium spiritual journeys with expert guidance, world-class accommodation, and unwavering devotion to making your sacred pilgrimage truly unforgettable.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+            <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+            <a href="#" class="footer__social-link" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer__heading">Quick Links</h4>
+          <div class="footer__links">
+            <a href="index.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Home</a>
+            <a href="hajj.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Hajj Packages</a>
+            <a href="omrah.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Umrah Packages</a>
+            <a href="gallery.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Gallery</a>
+            <a href="contact.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Contact Us</a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="footer__heading">Services</h4>
+          <div class="footer__links">
+            <a href="omrah.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> VIP Umrah Package</a>
+            <a href="omrah.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Premium Umrah</a>
+            <a href="omrah.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Economy Umrah</a>
+            <a href="booking.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Visa Assistance</a>
+            <a href="contact.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Group Bookings</a>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="footer__heading">Stay Updated</h4>
+          <p class="footer__newsletter-text">Subscribe to receive the latest Umrah updates, exclusive offers, and spiritual reminders delivered to your inbox.</p>
+          <form class="footer__newsletter-form" onsubmit="return false;">
+            <input type="email" class="footer__newsletter-input" placeholder="Enter your email" aria-label="Email for newsletter">
+            <button type="submit" class="footer__newsletter-btn"><i class="ri-send-plane-fill"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 <a href="index.html" class="text-gold">Al-Noor Travels</a>. All rights reserved.</p>
+        <div class="footer__bottom-links">
+          <a href="#" class="footer__bottom-link">Privacy Policy</a>
+          <a href="#" class="footer__bottom-link">Terms of Service</a>
+          <a href="#" class="footer__bottom-link">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <!-- ========== WHATSAPP BUTTON ========== -->
+  <a href="https://wa.me/1234567890" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="ri-whatsapp-line"></i>
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

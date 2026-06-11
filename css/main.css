@@ -1,0 +1,285 @@
+/* ==========================================================================
+   AL-NOOR HAJJ & UMRAH SERVICES - MAIN CSS
+   ========================================================================== */
+
+/* IMPORT GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================================================
+   CSS VARIABLES
+   ========================================================================== */
+:root {
+  /* Primary - Deep Green (Islamic) */
+  --primary-50: #F0FDF4;
+  --primary-500: #15803D;
+  --primary-700: #166534;
+  --primary-800: #14532D;
+  --primary-900: #0F5132;
+  
+  /* Accent - Islamic Gold */
+  --accent-50: #FFFBEB;
+  --accent-400: #FBBF24;
+  --accent-500: #D4AF37;
+  --accent-600: #B48600;
+  
+  /* Neutral - Warm Cream */
+  --cream-50: #FAFAF9;
+  --cream-100: #F5F5F4;
+  --cream-200: #E7E5E4;
+  
+  /* Deep Navy */
+  --navy-900: #0F172A;
+  --navy-800: #1E293B;
+  --navy-700: #334155;
+  
+  /* Accent - Mecca Sand */
+  --sand-300: #D4B896;
+  --sand-400: #C9A87C;
+  --sand-500: #B8935A;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-800) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--accent-400) 0%, var(--accent-600) 100%);
+  --gradient-hero: linear-gradient(135deg, rgba(15,81,50,0.85) 0%, rgba(20,83,45,0.7) 100%);
+  --gradient-dark: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', serif;   /* Headlines */
+  --font-body: 'Inter', sans-serif;            /* Body English */
+  --font-bengali: 'Hind Siliguri', sans-serif; /* Bengali text */
+  --font-arabic: 'Noto Nastaliq Urdu', serif;  /* Arabic calligraphy */
+
+  /* Spacing & Layout */
+  --section-padding: 5rem 2rem;
+  --container-max-width: 1280px;
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+}
+
+/* Modify font families based on selected language (managed via JS) */
+html[lang="bn"] {
+  --font-body: var(--font-bengali);
+  --font-display: var(--font-bengali);
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--navy-800);
+  background-color: var(--cream-50);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy-900);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+}
+
+/* ==========================================================================
+   LAYOUT CONTAINERS
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: var(--section-padding);
+}
+
+.text-center { text-align: center; }
+.text-gold { color: var(--accent-500); }
+.text-primary { color: var(--primary-500); }
+.text-arabic { font-family: var(--font-arabic); font-size: 2rem; }
+
+.section-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  color: var(--navy-700);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 4px 15px rgba(21, 128, 61, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(21, 128, 61, 0.4);
+}
+
+.btn-accent {
+  background: var(--gradient-accent);
+  color: white;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.btn-outline {
+  border: 2px solid var(--accent-500);
+  color: var(--accent-600);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--accent-500);
+  color: white;
+}
+
+/* ==========================================================================
+   GEOMETRIC PATTERNS (CSS-only)
+   ========================================================================== */
+.geometric-bg {
+  background-color: var(--primary-900);
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212,175,55,0.05) 10px, rgba(212,175,55,0.05) 20px),
+    repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(212,175,55,0.05) 10px, rgba(212,175,55,0.05) 20px);
+  color: white;
+}
+
+/* ==========================================================================
+   FORMS & INPUTS
+   ========================================================================== */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--cream-200);
+  border-radius: var(--border-radius-sm);
+  background: white;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.1);
+}
+
+/* ==========================================================================
+   MINIMALIST LUXURY UTILITIES (Phase 1.7)
+   ========================================================================== */
+.minimal-card {
+  background: #FFFFFF;
+  border: 1px solid #F0F0F0;
+  border-radius: 4px;
+  padding: 3rem;
+  transition: all 0.4s ease;
+}
+
+.minimal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.04);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.luxury-title {
+  font-family: var(--font-display);
+  color: var(--navy-900);
+  font-weight: 400; /* Thinner for luxury feel */
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  margin-bottom: 2rem;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  letter-spacing: -0.5px;
+}
+
+.luxury-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 1px;
+  background: var(--accent-500); /* Thin elegant line */
+}
+
+.section-luxury {
+  padding: 8rem 2rem;
+  background-color: #FFFFFF;
+  position: relative;
+}
+
+.gold-icon {
+  color: var(--accent-500);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}

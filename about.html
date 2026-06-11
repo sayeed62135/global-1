@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Al-Noor Travels - Discover our story, mission, values and the dedicated team behind your trusted Hajj & Umrah pilgrimage partner since 2009.">
+  <meta name="keywords" content="About Al-Noor Travels, Hajj Agency, Umrah Travel, Pilgrimage Services, Islamic Travel">
+  <meta name="author" content="Al-Noor Travels">
+  <title>About Us | Al-Noor Travels - Premium Hajj & Umrah Travel Agency</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+  <!-- Remix Icon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Page-specific responsive overrides -->
+  <style>
+    .about-values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xl);
+    }
+    .about-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xl);
+    }
+    .about-cert-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xl);
+    }
+    .about-trust-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-3xl);
+      margin-top: var(--space-4xl);
+      flex-wrap: wrap;
+    }
+    @media (max-width: 1024px) {
+      .about-values-grid,
+      .about-cert-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-trust-row { gap: var(--space-xl); }
+    }
+    @media (max-width: 768px) {
+      .about-values-grid,
+      .about-stats-grid,
+      .about-cert-grid { grid-template-columns: 1fr; }
+      .about-stats-grid { padding: var(--space-xl); }
+      .about-trust-row { gap: var(--space-lg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== PRELOADER ========== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__crescent">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 10C30 10 14 26 14 46C14 66 30 82 50 82C36 82 24 70 24 46C24 22 36 10 50 10Z" fill="url(#crescentGrad)" />
+          <defs><linearGradient id="crescentGrad" x1="14" y1="10" x2="50" y2="82"><stop stop-color="#F0D88A"/><stop offset="1" stop-color="#C5A55A"/></linearGradient></defs>
+        </svg>
+        <div class="preloader__ring"></div>
+        <div class="preloader__ring preloader__ring--outer"></div>
+      </div>
+      <div class="preloader__text">AL-NOOR</div>
+      <div class="preloader__arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="preloader__bar">
+        <div class="preloader__bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-icon">
+          <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="21" cy="21" r="20" stroke="#C5A55A" stroke-width="1.5"/>
+            <path d="M21 6C14 6 9 12 9 18C9 24 14 30 21 30C16 26 14 22 14 18C14 14 16 10 21 6Z" fill="#C5A55A"/>
+            <circle cx="24" cy="14" r="2" fill="#C5A55A"/>
+          </svg>
+        </span>
+        <span class="navbar__logo-text">Al-<span>Noor</span> Travels</span>
+      </a>
+
+      <div class="navbar__links">
+        <a href="index.html" class="navbar__link">Home</a>
+        <a href="about.html" class="navbar__link active">About</a>
+        <a href="hajj.html" class="navbar__link">Hajj</a>
+        <a href="omrah.html" class="navbar__link">Umrah</a>
+        <a href="gallery.html" class="navbar__link">Gallery</a>
+        <a href="contact.html" class="navbar__link">Contact</a>
+      </div>
+
+      <a href="booking.html" class="navbar__cta">
+        <i class="ri-calendar-check-line"></i> Book Now
+      </a>
+
+      <button class="navbar__hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="navbar__mobile-menu">
+      <a href="index.html" class="navbar__mobile-link">Home</a>
+      <a href="about.html" class="navbar__mobile-link active">About</a>
+      <a href="hajj.html" class="navbar__mobile-link">Hajj</a>
+      <a href="omrah.html" class="navbar__mobile-link">Umrah</a>
+      <a href="gallery.html" class="navbar__mobile-link">Gallery</a>
+      <a href="contact.html" class="navbar__mobile-link">Contact</a>
+      <a href="booking.html" class="navbar__mobile-link">Book Now</a>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HERO ========== -->
+  <section class="page-hero">
+    <div class="page-hero__bg" style="background-image: url('assets/images/hero-madinah.jpg');"></div>
+    <div class="page-hero__overlay"></div>
+    <div class="hero__particles">
+      <span class="hero__particle" style="--dur:7s;--del:0s;--drift:30px;width:4px;height:4px;left:10%;bottom:5%;"></span>
+      <span class="hero__particle" style="--dur:9s;--del:0.5s;--drift:-20px;width:3px;height:3px;left:20%;bottom:10%;"></span>
+      <span class="hero__particle" style="--dur:6s;--del:1s;--drift:40px;width:5px;height:5px;left:30%;bottom:2%;"></span>
+      <span class="hero__particle" style="--dur:10s;--del:0.3s;--drift:-35px;width:3px;height:3px;left:40%;bottom:8%;"></span>
+      <span class="hero__particle" style="--dur:8s;--del:1.5s;--drift:25px;width:4px;height:4px;left:50%;bottom:3%;"></span>
+      <span class="hero__particle" style="--dur:7.5s;--del:0.8s;--drift:-15px;width:6px;height:6px;left:60%;bottom:12%;"></span>
+      <span class="hero__particle" style="--dur:11s;--del:2s;--drift:45px;width:3px;height:3px;left:70%;bottom:6%;"></span>
+      <span class="hero__particle" style="--dur:8.5s;--del:0.2s;--drift:-28px;width:5px;height:5px;left:80%;bottom:15%;"></span>
+      <span class="hero__particle" style="--dur:9.5s;--del:1.2s;--drift:18px;width:4px;height:4px;left:90%;bottom:4%;"></span>
+      <span class="hero__particle" style="--dur:6.5s;--del:0.7s;--drift:-40px;width:3px;height:3px;left:5%;bottom:18%;"></span>
+      <span class="hero__particle" style="--dur:12s;--del:1.8s;--drift:22px;width:5px;height:5px;left:15%;bottom:0%;"></span>
+      <span class="hero__particle" style="--dur:7.2s;--del:0.4s;--drift:-32px;width:4px;height:4px;left:25%;bottom:20%;"></span>
+    </div>
+    <div class="page-hero__content">
+      <h1 class="page-hero__title">About <span class="highlight">Al-Noor</span> Travels</h1>
+      <div class="page-hero__breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="separator">/</span>
+        <span>About Us</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OUR STORY SECTION ========== -->
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="about-story">
+        <!-- Left: Image -->
+        <div data-aos="fade-right" data-aos-duration="800">
+          <div class="about-story__image" style="position:relative;">
+            <img src="assets/images/about-office.jpg" alt="Al-Noor Travels Office" style="height: 480px;">
+            <div class="about-story__image-accent"></div>
+            <!-- Stats badge -->
+            <div style="position: absolute; bottom: -20px; right: -20px; background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--night); padding: var(--space-xl); border-radius: var(--radius-lg); text-align: center; box-shadow: var(--shadow-lg); z-index: 2;">
+              <div style="font-family: var(--font-heading); font-size: var(--text-4xl); font-weight: 700; line-height: 1;">17+</div>
+              <div style="font-size: var(--text-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px;">Years of Excellence</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Content -->
+        <div data-aos="fade-left" data-aos-duration="800">
+          <div class="section-badge"><i class="ri-book-open-line"></i> Our Story</div>
+          <h2 class="section-title" style="text-align: left; margin-bottom: var(--space-lg);">A Legacy of <span class="highlight">Spiritual Excellence</span></h2>
+          <div class="section-divider" style="margin: var(--space-lg) 0 var(--space-xl);"></div>
+
+          <p style="color: var(--text-body); line-height: 1.8; margin-bottom: var(--space-lg); font-size: 1.05rem;">
+            Founded in 2009, Al-Noor Travels was born from a deeply personal calling — the desire to transform the sacred journey of Hajj and Umrah from a daunting logistical challenge into a seamless, spiritually uplifting experience. Our founder, Muhammad Rahman, having witnessed firsthand the struggles that many pilgrims faced — from poor accommodation to inadequate guidance — resolved to create a travel agency that would treat every pilgrim as a guest of Allah, deserving of the utmost care, comfort, and respect.
+          </p>
+
+          <p style="color: var(--text-body); line-height: 1.8; margin-bottom: var(--space-lg); font-size: 1.05rem;">
+            What began as a modest operation serving 50 pilgrims in its inaugural year has flourished into one of the most respected and trusted pilgrimage agencies in the world. Today, Al-Noor Travels proudly serves over 2,000 pilgrims annually from more than 40 countries, maintaining a 99.2% satisfaction rate that speaks to our unwavering commitment to excellence.
+          </p>
+
+          <p style="color: var(--text-body); line-height: 1.8; margin-bottom: var(--space-2xl); font-size: 1.05rem;">
+            Our mission is simple yet profound: to eliminate every worldly concern from the pilgrim's path so that their heart, mind, and soul may be wholly devoted to their Creator. From premium accommodations within steps of the Haram to erudite religious scholars who guide every ritual, from 24/7 on-ground support to meticulously curated itineraries — every detail is orchestrated with one purpose alone: your spiritual fulfillment.
+          </p>
+
+          <div style="display: flex; gap: var(--space-lg); flex-wrap: wrap;">
+            <a href="contact.html" class="btn btn--gold btn--lg">
+              <i class="ri-phone-line"></i> Get in Touch
+            </a>
+            <a href="booking.html" class="btn btn--outline btn--lg">
+              <i class="ri-calendar-check-line"></i> Book Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS COUNTER BAR ========== -->
+  <section class="section" style="padding: 0;" data-reveal>
+    <div class="container">
+      <div class="about-stats-grid" style="background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-3xl) var(--space-2xl); box-shadow: var(--shadow-lg); margin-top: calc(-1 * var(--space-3xl)); position: relative; z-index: 10;">
+        <div style="text-align: center;" data-aos="fade-up" data-aos-delay="0">
+          <div style="font-family: var(--font-heading); font-size: var(--text-4xl); font-weight: 700; color: var(--gold); line-height: 1;">17+</div>
+          <div style="font-size: var(--text-sm); color: var(--text-light); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Years of Service</div>
+        </div>
+        <div style="text-align: center;" data-aos="fade-up" data-aos-delay="100">
+          <div style="font-family: var(--font-heading); font-size: var(--text-4xl); font-weight: 700; color: var(--gold); line-height: 1;">20K+</div>
+          <div style="font-size: var(--text-sm); color: var(--text-light); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Pilgrims Served</div>
+        </div>
+        <div style="text-align: center;" data-aos="fade-up" data-aos-delay="200">
+          <div style="font-family: var(--font-heading); font-size: var(--text-4xl); font-weight: 700; color: var(--gold); line-height: 1;">40+</div>
+          <div style="font-size: var(--text-sm); color: var(--text-light); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Countries Served</div>
+        </div>
+        <div style="text-align: center;" data-aos="fade-up" data-aos-delay="300">
+          <div style="font-family: var(--font-heading); font-size: var(--text-4xl); font-weight: 700; color: var(--gold); line-height: 1;">99%</div>
+          <div style="font-size: var(--text-sm); color: var(--text-light); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MISSION & VALUES ========== -->
+  <section class="section section--dark" data-reveal>
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge"><i class="ri-heart-line"></i> Our Values</div>
+        <h2 class="section-title">What <span class="highlight">Drives</span> Us</h2>
+        <p class="section-subtitle">At the core of Al-Noor Travels are values rooted in Islamic principles — the same values that guide every decision we make and every service we deliver.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="about-values-grid">
+        <!-- Integrity -->
+        <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="value-card__icon"><i class="ri-shield-check-line"></i></div>
+          <h3 class="value-card__title">Integrity</h3>
+          <p class="value-card__desc">We uphold the highest standards of honesty and transparency in every transaction. From pricing to promises, what we say is what we deliver — no hidden fees, no exaggerated claims. Our pilgrims trust us with their most sacred journey, and we honor that trust with absolute integrity.</p>
+        </div>
+
+        <!-- Excellence -->
+        <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="value-card__icon"><i class="ri-award-line"></i></div>
+          <h3 class="value-card__title">Excellence</h3>
+          <p class="value-card__desc">Ihsan — excellence in all things — is our guiding principle. We meticulously select every hotel, every transport provider, and every guide, ensuring that each element of your pilgrimage meets the most exacting standards of quality, comfort, and convenience.</p>
+        </div>
+
+        <!-- Compassion -->
+        <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="value-card__icon"><i class="ri-hand-heart-line"></i></div>
+          <h3 class="value-card__title">Compassion</h3>
+          <p class="value-card__desc">We treat every pilgrim as our own family. Whether it's an elderly couple needing extra assistance, a first-time traveler seeking reassurance, or a family with young children, our team responds with genuine warmth, patience, and heartfelt care at every step of the journey.</p>
+        </div>
+
+        <!-- Devotion -->
+        <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="value-card__icon"><i class="ri-mosque-line"></i></div>
+          <h3 class="value-card__title">Devotion</h3>
+          <p class="value-card__desc">Our work is an act of worship. Every logistical detail we perfect, every pilgrim we serve, and every challenge we overcome is done with the sincere intention of easing the path to the House of Allah. This devotion fuels our relentless pursuit of spiritual and service excellence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TEAM SECTION ========== -->
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge"><i class="ri-team-line"></i> Our Team</div>
+        <h2 class="section-title">Meet the <span class="highlight">Experts</span></h2>
+        <p class="section-subtitle">Behind every seamless pilgrimage is a team of dedicated professionals who bring decades of experience in travel management, religious scholarship, and compassionate customer care.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="team-grid">
+        <!-- Muhammad Rahman - CEO -->
+        <div class="team-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="team-card__avatar">MR</div>
+          <div class="team-card__name">Muhammad Rahman</div>
+          <div class="team-card__role">Chief Executive Officer</div>
+          <p style="font-size: 0.85rem; color: var(--text-light); margin-top: var(--space-md); line-height: 1.7;">A visionary leader who founded Al-Noor Travels in 2009 after his own transformative Hajj experience. With over two decades in premium travel management, Muhammad's dedication to spiritual excellence has shaped every aspect of the company's service philosophy.</p>
+        </div>
+
+        <!-- Fatima Al-Hassan - Operations Director -->
+        <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="team-card__avatar">FA</div>
+          <div class="team-card__name">Fatima Al-Hassan</div>
+          <div class="team-card__role">Operations Director</div>
+          <p style="font-size: 0.85rem; color: var(--text-light); margin-top: var(--space-md); line-height: 1.7;">With 15 years of experience in pilgrimage logistics, Fatima ensures that every detail — from hotel allocations to ground transportation — runs with clockwork precision. Her meticulous planning and crisis-management skills have earned her the trust of thousands of pilgrims.</p>
+        </div>
+
+        <!-- Ahmed Khalil - Head of Pilgrim Services -->
+        <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="team-card__avatar">AK</div>
+          <div class="team-card__name">Ahmed Khalil</div>
+          <div class="team-card__role">Head of Pilgrim Services</div>
+          <p style="font-size: 0.85rem; color: var(--text-light); margin-top: var(--space-md); line-height: 1.7;">A trained Islamic scholar and seasoned pilgrimage guide, Ahmed leads our on-ground team in Makkah and Madinah. His deep knowledge of Hajj and Umrah rituals, combined with his warm demeanor, ensures every pilgrim performs their rites with confidence and peace of mind.</p>
+        </div>
+
+        <!-- Amina Yusuf - Customer Relations Manager -->
+        <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="team-card__avatar">AY</div>
+          <div class="team-card__name">Amina Yusuf</div>
+          <div class="team-card__role">Customer Relations Manager</div>
+          <p style="font-size: 0.85rem; color: var(--text-light); margin-top: var(--space-md); line-height: 1.7;">Amina is the heart of our customer experience. With a background in hospitality management and a gift for empathetic communication, she ensures that every interaction with Al-Noor Travels — from the first inquiry to the post-pilgrimage follow-up — is personal, responsive, and reassuring.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CERTIFICATIONS SECTION ========== -->
+  <section class="section section--cream" data-reveal>
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge"><i class="ri-shield-star-line"></i> Certifications</div>
+        <h2 class="section-title">Trusted & <span class="highlight">Certified</span></h2>
+        <p class="section-subtitle">Al-Noor Travels holds some of the most prestigious certifications and accreditations in the international travel and pilgrimage industry, providing our clients with complete confidence and peace of mind.</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="about-cert-grid">
+        <!-- Saudi Ministry of Hajj & Umrah -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-card__icon"><i class="ri-government-line"></i></div>
+          <h3 class="feature-card__title">Saudi Ministry Licensed</h3>
+          <p class="feature-card__desc">Officially licensed by the Saudi Arabian Ministry of Hajj & Umrah, authorizing us to organize and operate pilgrimage journeys for Muslims worldwide. This certification ensures full compliance with Saudi regulations and pilgrim welfare standards.</p>
+        </div>
+
+        <!-- IATA Certified -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-card__icon"><i class="ri-flight-takeoff-line"></i></div>
+          <h3 class="feature-card__title">IATA Certified</h3>
+          <p class="feature-card__desc">Accredited by the International Air Transport Association (IATA), guaranteeing that our flight bookings, ticketing, and travel arrangements meet the highest global standards for safety, reliability, and financial security.</p>
+        </div>
+
+        <!-- Travel Insurance -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-card__icon"><i class="ri-shield-check-line"></i></div>
+          <h3 class="feature-card__title">Fully Insured</h3>
+          <p class="feature-card__desc">Comprehensive travel and health insurance coverage for every pilgrim, including emergency medical care, trip cancellation protection, and baggage coverage — because your safety and security are our paramount concern.</p>
+        </div>
+
+        <!-- Award Winning -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-card__icon"><i class="ri-trophy-line"></i></div>
+          <h3 class="feature-card__title">Award-Winning Agency</h3>
+          <p class="feature-card__desc">Recipient of the "Best Hajj & Umrah Travel Agency" award from the International Islamic Travel Association for three consecutive years (2022–2024), recognizing our exceptional service quality and pilgrim satisfaction.</p>
+        </div>
+      </div>
+
+      <!-- Trust Badges Row -->
+      <div class="about-trust-row" data-aos="fade-up" data-aos-delay="200">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, rgba(197,165,90,0.15), rgba(197,165,90,0.05)); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5rem; border: 1px solid rgba(197,165,90,0.2);">
+            <i class="ri-verified-badge-line"></i>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Verified Business</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, rgba(197,165,90,0.15), rgba(197,165,90,0.05)); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5rem; border: 1px solid rgba(197,165,90,0.2);">
+            <i class="ri-safe-2-line"></i>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Secure Payments</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, rgba(197,165,90,0.15), rgba(197,165,90,0.05)); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5rem; border: 1px solid rgba(197,165,90,0.2);">
+            <i class="ri-star-smile-line"></i>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">4.9★ Rated</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, rgba(197,165,90,0.15), rgba(197,165,90,0.05)); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5rem; border: 1px solid rgba(197,165,90,0.2);">
+            <i class="ri-earth-line"></i>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Global Network</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, rgba(197,165,90,0.15), rgba(197,165,90,0.05)); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5rem; border: 1px solid rgba(197,165,90,0.2);">
+            <i class="ri-24-hours-line"></i>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">24/7 Support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA SECTION ========== -->
+  <section class="cta" data-reveal>
+    <div class="cta__bg" style="background-image: url('assets/images/hero-madinah.jpg');"></div>
+    <div class="cta__overlay"></div>
+    <div class="container">
+      <div class="cta__content" data-aos="zoom-in" data-aos-duration="800">
+        <div class="hero__arabic" style="margin-bottom: 1.5rem;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h2 class="cta__title">Ready to Begin Your <span class="highlight">Journey</span>?</h2>
+        <p class="cta__text">Take the first step toward the most transformative experience of your life. Our dedicated team is here to guide you through every detail of your sacred pilgrimage with care, devotion, and the highest standards of excellence.</p>
+        <div style="display:flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+          <a href="booking.html" class="btn btn--gold btn--lg">
+            <i class="ri-calendar-check-line"></i> Book Your Journey
+          </a>
+          <a href="contact.html" class="btn btn--outline btn--lg">
+            <i class="ri-phone-line"></i> Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="footer__pattern"></div>
+    <div class="container">
+      <div class="footer__main">
+        <!-- Brand Column -->
+        <div>
+          <a href="index.html" class="navbar__logo" style="margin-bottom: 1.5rem;">
+            <span class="navbar__logo-icon">
+              <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="21" cy="21" r="20" stroke="#C5A55A" stroke-width="1.5"/>
+                <path d="M21 6C14 6 9 12 9 18C9 24 14 30 21 30C16 26 14 22 14 18C14 14 16 10 21 6Z" fill="#C5A55A"/>
+                <circle cx="24" cy="14" r="2" fill="#C5A55A"/>
+              </svg>
+            </span>
+            <span class="navbar__logo-text">Al-<span>Noor</span> Travels</span>
+          </a>
+          <p class="footer__brand-desc">Your trusted partner for Hajj & Umrah pilgrimages since 2009. We craft premium spiritual journeys with expert guidance, world-class accommodation, and unwavering devotion to making your sacred pilgrimage truly unforgettable.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+            <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+            <a href="#" class="footer__social-link" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer__heading">Quick Links</h4>
+          <div class="footer__links">
+            <a href="index.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Home</a>
+            <a href="about.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> About Us</a>
+            <a href="hajj.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Hajj Packages</a>
+            <a href="omrah.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Umrah Packages</a>
+            <a href="gallery.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Gallery</a>
+            <a href="contact.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Contact Us</a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="footer__heading">Services</h4>
+          <div class="footer__links">
+            <a href="hajj.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Royal Hajj Package</a>
+            <a href="omrah.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Premium Umrah</a>
+            <a href="omrah.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Economy Umrah</a>
+            <a href="booking.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Visa Assistance</a>
+            <a href="contact.html" class="footer__link"><i class="ri-arrow-right-s-line"></i> Group Bookings</a>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="footer__heading">Stay Updated</h4>
+          <p class="footer__newsletter-text">Subscribe to receive the latest pilgrimage updates, exclusive offers, and spiritual reminders delivered to your inbox.</p>
+          <form class="footer__newsletter-form" onsubmit="return false;">
+            <input type="email" class="footer__newsletter-input" placeholder="Enter your email" aria-label="Email for newsletter">
+            <button type="submit" class="footer__newsletter-btn"><i class="ri-send-plane-fill"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 <a href="index.html" class="text-gold">Al-Noor Travels</a>. All rights reserved.</p>
+        <div class="footer__bottom-links">
+          <a href="#" class="footer__bottom-link">Privacy Policy</a>
+          <a href="#" class="footer__bottom-link">Terms of Service</a>
+          <a href="#" class="footer__bottom-link">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <!-- ========== WHATSAPP BUTTON ========== -->
+  <a href="https://wa.me/1234567890" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="ri-whatsapp-line"></i>
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

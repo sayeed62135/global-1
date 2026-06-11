@@ -1,0 +1,1617 @@
+/* ============================================================
+   OMRAH & HAJJ TRAVEL AGENCY - Responsive Stylesheet
+   Media Queries for All Breakpoints
+   ============================================================ */
+
+/* --------------------------------------------------------
+   BREAKPOINT: max-width 1400px (2xl)
+   -------------------------------------------------------- */
+@media screen and (max-width: 1400px) {
+  .container {
+    max-width: 1140px;
+  }
+
+  .packages__grid {
+    gap: var(--space-lg);
+  }
+
+  .stats__grid {
+    gap: var(--space-lg);
+  }
+
+  .footer__main {
+    gap: var(--space-2xl);
+  }
+
+  .team__grid {
+    gap: var(--space-lg);
+  }
+
+  .newsletter__inner {
+    gap: var(--space-2xl);
+  }
+
+  .gallery__grid {
+    column-gap: var(--space-md);
+  }
+}
+
+/* --------------------------------------------------------
+   BREAKPOINT: max-width 1200px (xl)
+   -------------------------------------------------------- */
+@media screen and (max-width: 1200px) {
+  .container {
+    max-width: 960px;
+  }
+
+  .section {
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+  }
+
+  /* Navigation */
+  .navbar__links {
+    gap: var(--space-lg);
+  }
+
+  /* Hero */
+  .hero__content {
+    max-width: 700px;
+  }
+
+  /* Stats */
+  .stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+
+  /* Packages */
+  .packages__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Features */
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Footer */
+  .footer__main {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+
+  .footer__main > *:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Team */
+  .team__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Gallery */
+  .gallery__grid {
+    columns: 3;
+  }
+
+  /* Contact */
+  .contact__grid {
+    gap: var(--space-2xl);
+  }
+
+  /* Departures */
+  .departures__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Booking Form */
+  .booking-form__packages {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* About Timeline */
+  .timeline__item:nth-child(odd) .timeline__content,
+  .timeline__item:nth-child(even) .timeline__content {
+    padding-left: var(--space-xl);
+    padding-right: var(--space-xl);
+  }
+
+  /* Checklist */
+  .checklist {
+    gap: var(--space-lg);
+  }
+}
+
+/* --------------------------------------------------------
+   BREAKPOINT: max-width 992px (lg) - Tablet Landscape
+   -------------------------------------------------------- */
+@media screen and (max-width: 992px) {
+  .container {
+    max-width: 720px;
+  }
+
+  .section {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+  }
+
+  /* Navigation - Switch to Hamburger */
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__cta {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 80vh;
+  }
+
+  .hero__content {
+    max-width: 600px;
+    padding: var(--space-lg);
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+
+  .hero__arabic {
+    font-size: 1.25rem;
+  }
+
+  .hero__buttons {
+    gap: var(--space-md);
+  }
+
+  .hero__scroll-indicator {
+    bottom: var(--space-lg);
+  }
+
+  /* Stats */
+  .stat {
+    padding: var(--space-lg);
+  }
+
+  .stat__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Packages */
+  .packages__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .package-card__image-wrapper {
+    height: 180px;
+  }
+
+  /* Features */
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  /* Testimonials */
+  .testimonial-card {
+    padding: var(--space-xl);
+  }
+
+  /* Departures */
+  .departures__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  /* Newsletter */
+  .newsletter__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+    text-align: center;
+  }
+
+  .newsletter__form {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Footer */
+  .footer__main {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  /* Contact */
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .contact__map {
+    height: 300px;
+  }
+
+  .contact-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Gallery */
+  .gallery__grid {
+    columns: 2;
+    column-gap: var(--space-md);
+  }
+
+  /* Booking Form */
+  .booking-form {
+    padding: var(--space-2xl);
+  }
+
+  .booking-form__packages {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form__step-label {
+    display: none;
+  }
+
+  /* About */
+  .timeline::before {
+    left: 20px;
+  }
+
+  .timeline__item,
+  .timeline__item:nth-child(odd) {
+    flex-direction: column;
+    text-align: left;
+    padding-left: var(--space-3xl);
+  }
+
+  .timeline__item:nth-child(odd) .timeline__content,
+  .timeline__item:nth-child(even) .timeline__content {
+    padding: 0;
+    width: 100%;
+  }
+
+  .timeline__dot {
+    left: 20px;
+  }
+
+  .team__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mission-vision {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hajj Page */
+  .checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .ritual-step {
+    width: 150px;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    padding: var(--space-sm) 0;
+  }
+}
+
+/* --------------------------------------------------------
+   BREAKPOINT: max-width 768px (md) - Tablet Portrait
+   -------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+  .container {
+    max-width: 540px;
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+
+  .section {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 70vh;
+  }
+
+  .hero__content {
+    padding: var(--space-md);
+  }
+
+  .hero__badge {
+    padding: var(--space-xs) var(--space-md);
+    font-size: var(--fs-caption);
+  }
+
+  .hero__buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: var(--space-sm);
+  }
+
+  .hero__buttons .btn {
+    width: 100%;
+  }
+
+  .hero__scroll-indicator {
+    bottom: var(--space-md);
+  }
+
+  .hero__scroll-text {
+    display: none;
+  }
+
+  .hero__particles {
+    display: none;
+  }
+
+  /* Section Title */
+  .section-title {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .section-title__label::before,
+  .section-title__label::after {
+    width: 20px;
+  }
+
+  /* Stats */
+  .stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .stat__number {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  /* Packages */
+  .packages__grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .package-card__image-wrapper {
+    height: 200px;
+  }
+
+  /* Features */
+  .features__grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .feature-card {
+    padding: var(--space-xl);
+  }
+
+  /* Testimonials */
+  .testimonial-card {
+    padding: var(--space-lg);
+  }
+
+  .testimonial-card__quote-mark {
+    font-size: 3rem;
+  }
+
+  .testimonial-card__text {
+    font-size: var(--fs-small);
+  }
+
+  .testimonials__nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Departures */
+  .departures__grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Newsletter */
+  .newsletter__input-group {
+    flex-direction: column;
+  }
+
+  .newsletter__submit {
+    width: 100%;
+  }
+
+  /* Footer */
+  .footer__main {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .footer__brand {
+    grid-column: auto;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: var(--space-md);
+    text-align: center;
+  }
+
+  .footer__bottom-links {
+    justify-content: center;
+  }
+
+  /* Gallery */
+  .gallery__grid {
+    columns: 2;
+    column-gap: var(--space-sm);
+  }
+
+  .gallery__item {
+    margin-bottom: var(--space-sm);
+  }
+
+  .gallery__filters {
+    gap: var(--space-xs);
+  }
+
+  .gallery__filter-btn {
+    padding: var(--space-xs) var(--space-md);
+    font-size: var(--fs-caption);
+  }
+
+  /* Booking Form */
+  .booking-form {
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+  }
+
+  .booking-form__progress {
+    gap: 2px;
+  }
+
+  .booking-form__step-connector {
+    width: 20px;
+  }
+
+  .booking-form__nav {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .booking-form__nav .btn {
+    width: 100%;
+  }
+
+  /* About */
+  .team__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .team-card__image {
+    height: 220px;
+  }
+
+  .mission-vision__card {
+    padding: var(--space-xl);
+  }
+
+  /* Contact */
+  .contact__map {
+    height: 250px;
+    margin-top: var(--space-2xl);
+  }
+
+  /* Preloader */
+  .preloader__text {
+    font-size: var(--fs-body);
+  }
+
+  /* WhatsApp */
+  .whatsapp-btn {
+    width: 52px;
+    height: 52px;
+    bottom: var(--space-md);
+    right: var(--space-md);
+  }
+
+  .whatsapp-btn svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .whatsapp-btn__tooltip {
+    display: none;
+  }
+
+  /* Back to top */
+  .back-to-top {
+    width: 42px;
+    height: 42px;
+    bottom: 80px;
+    right: var(--space-md);
+  }
+
+  /* Office Hours */
+  .office-hours__row {
+    padding: var(--space-xs) 0;
+  }
+
+  /* Ritual Timeline */
+  .ritual-step {
+    width: 140px;
+  }
+
+  .ritual-step__content {
+    padding: var(--space-md);
+  }
+
+  /* Lightbox */
+  .lightbox__close {
+    top: var(--space-md);
+    right: var(--space-md);
+  }
+
+  .lightbox__nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox__nav--prev {
+    left: var(--space-md);
+  }
+
+  .lightbox__nav--next {
+    right: var(--space-md);
+  }
+
+  /* FAQ */
+  .faq__question {
+    font-size: var(--fs-small);
+    padding: var(--space-md) 0;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb__list {
+    gap: var(--space-xs);
+  }
+
+  .breadcrumb__item {
+    font-size: var(--fs-caption);
+  }
+}
+
+/* --------------------------------------------------------
+   BREAKPOINT: max-width 576px (sm) - Phone
+   -------------------------------------------------------- */
+@media screen and (max-width: 576px) {
+  .container {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+
+  .section {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+
+  /* Typography adjustments */
+  h1 {
+    font-size: var(--fs-h2);
+  }
+
+  h2 {
+    font-size: var(--fs-h3);
+  }
+
+  h3 {
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero__content {
+    padding: var(--space-sm);
+  }
+
+  .hero__badge {
+    margin-bottom: var(--space-md);
+  }
+
+  .hero__title {
+    margin-bottom: var(--space-md);
+  }
+
+  .hero__subtitle {
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero__arabic {
+    margin-bottom: var(--space-md);
+  }
+
+  /* Stats */
+  .stats__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+  }
+
+  .stat {
+    padding: var(--space-md);
+  }
+
+  .stat__icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: var(--space-sm);
+  }
+
+  .stat__number {
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .stat__label {
+    font-size: var(--fs-caption);
+  }
+
+  /* Packages */
+  .packages__grid {
+    max-width: 100%;
+  }
+
+  .package-card__image-wrapper {
+    height: 180px;
+  }
+
+  .package-card__content {
+    padding: var(--space-md);
+  }
+
+  .package-card__description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .package-card__features {
+    display: none;
+  }
+
+  .package-card__price-amount {
+    font-size: var(--fs-h3);
+  }
+
+  .package-card__vip-label {
+    padding: var(--space-xs) var(--space-lg);
+    font-size: 0.65rem;
+  }
+
+  /* Features */
+  .features__grid {
+    max-width: 100%;
+    gap: var(--space-md);
+  }
+
+  .feature-card {
+    padding: var(--space-lg);
+  }
+
+  .feature-card__icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .feature-card__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Testimonials */
+  .testimonial-card {
+    padding: var(--space-md);
+  }
+
+  .testimonial-card__quote-mark {
+    font-size: 2.5rem;
+  }
+
+  .testimonial-card__author {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .testimonials__pagination {
+    margin-top: var(--space-lg);
+  }
+
+  .testimonials__nav {
+    margin-top: var(--space-md);
+  }
+
+  /* Departures */
+  .departures__grid {
+    max-width: 100%;
+  }
+
+  .departure-card {
+    padding: var(--space-md);
+  }
+
+  .departure-card__dates {
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-md);
+  }
+
+  /* Newsletter */
+  .newsletter {
+    text-align: center;
+  }
+
+  .newsletter__title {
+    font-size: var(--fs-h2);
+  }
+
+  .newsletter__input {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .newsletter__submit {
+    padding: var(--space-sm) var(--space-lg);
+  }
+
+  /* Footer */
+  .footer__main {
+    padding: var(--space-2xl) 0;
+    gap: var(--space-xl);
+  }
+
+  .footer__logo {
+    font-size: 1.25rem;
+  }
+
+  .footer__social {
+    gap: var(--space-sm);
+  }
+
+  .footer__social-link {
+    width: 36px;
+    height: 36px;
+  }
+
+  .footer__column-title {
+    margin-bottom: var(--space-lg);
+  }
+
+  .footer__bottom {
+    padding: var(--space-md) 0;
+  }
+
+  .footer__bottom-links {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    justify-content: center;
+  }
+
+  /* Contact */
+  .contact-info-card {
+    padding: var(--space-md);
+  }
+
+  .contact-info-card__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .contact-info-card__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .contact__map {
+    height: 200px;
+  }
+
+  /* Gallery */
+  .gallery__grid {
+    columns: 1;
+    column-gap: 0;
+  }
+
+  .gallery__item {
+    margin-bottom: var(--space-sm);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Booking Form */
+  .booking-form {
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+  }
+
+  .booking-form__step-number {
+    width: 32px;
+    height: 32px;
+    font-size: 0.65rem;
+  }
+
+  .booking-form__step-connector {
+    width: 15px;
+  }
+
+  .booking-package {
+    padding: var(--space-md);
+  }
+
+  /* About */
+  .timeline__item,
+  .timeline__item:nth-child(odd) {
+    padding-left: var(--space-2xl);
+  }
+
+  .timeline__dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .timeline__title {
+    font-size: var(--fs-body);
+    font-weight: var(--fw-semibold);
+  }
+
+  .team__grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .team-card__image {
+    height: 260px;
+  }
+
+  .mission-vision__card {
+    padding: var(--space-lg);
+  }
+
+  .mission-vision__title {
+    font-size: var(--fs-h3);
+  }
+
+  /* License Marquee */
+  .license-marquee__track {
+    gap: var(--space-xl);
+  }
+
+  /* Hajj */
+  .ritual-step {
+    width: 120px;
+  }
+
+  .ritual-step__content {
+    padding: var(--space-sm);
+  }
+
+  .ritual-step__name {
+    font-size: var(--fs-caption);
+  }
+
+  .ritual-step__description {
+    display: none;
+  }
+
+  .faq__question {
+    font-size: var(--fs-caption);
+  }
+
+  .checklist__category {
+    padding: var(--space-md);
+  }
+
+  /* Mobile Menu */
+  .navbar__mobile-link {
+    font-size: var(--fs-h3);
+  }
+
+  /* Buttons */
+  .btn {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--fs-caption);
+  }
+
+  .btn--lg {
+    padding: var(--space-md) var(--space-xl);
+    font-size: var(--fs-small);
+  }
+
+  .btn--xl {
+    padding: var(--space-md) var(--space-xl);
+    font-size: var(--fs-small);
+  }
+
+  /* Preloader */
+  .preloader__geometric {
+    width: 60px;
+    height: 60px;
+  }
+
+  .preloader__spinner {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Badge */
+  .badge {
+    padding: 2px var(--space-sm);
+    font-size: 0.65rem;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: none;
+  }
+
+  /* Form elements */
+  .form-input {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--fs-small);
+  }
+
+  .form-select {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--fs-small);
+  }
+
+  .form-textarea {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--fs-small);
+    min-height: 100px;
+  }
+
+  .form-checkbox__box {
+    width: 18px;
+    height: 18px;
+  }
+
+  .form-radio__circle {
+    width: 18px;
+    height: 18px;
+  }
+
+  .form-radio__input:checked + .form-radio__circle::after {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* --------------------------------------------------------
+   BREAKPOINT: max-width 400px (xs) - Small Phone
+   -------------------------------------------------------- */
+@media screen and (max-width: 400px) {
+  .container {
+    padding-left: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
+
+  .section {
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-lg);
+  }
+
+  /* Hero */
+  .hero__badge {
+    font-size: 0.6rem;
+    padding: 2px var(--space-sm);
+  }
+
+  .hero__buttons .btn {
+    font-size: 0.65rem;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  /* Stats */
+  .stats__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xs);
+  }
+
+  .stat {
+    padding: var(--space-sm);
+  }
+
+  .stat__number {
+    font-size: 1.25rem;
+  }
+
+  .stat__label {
+    font-size: 0.6rem;
+  }
+
+  /* Packages */
+  .package-card__image-wrapper {
+    height: 150px;
+  }
+
+  .package-card__content {
+    padding: var(--space-sm);
+  }
+
+  .package-card__name {
+    font-size: 1.1rem;
+  }
+
+  .package-card__price-amount {
+    font-size: var(--fs-h3);
+  }
+
+  .package-card__cta {
+    padding: var(--space-sm);
+    font-size: var(--fs-caption);
+  }
+
+  /* Features */
+  .feature-card {
+    padding: var(--space-md);
+  }
+
+  .feature-card__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .feature-card__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .feature-card__title {
+    font-size: 1.1rem;
+  }
+
+  .feature-card__description {
+    font-size: var(--fs-caption);
+  }
+
+  /* Departures */
+  .departure-card {
+    padding: var(--space-sm);
+  }
+
+  .departure-card__gregorian {
+    font-size: var(--fs-body);
+  }
+
+  .departure-card__detail {
+    font-size: var(--fs-caption);
+  }
+
+  /* Newsletter */
+  .newsletter__input {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--fs-small);
+  }
+
+  /* Footer */
+  .footer__main {
+    padding: var(--space-xl) 0;
+  }
+
+  .footer__description {
+    font-size: var(--fs-caption);
+  }
+
+  .footer__link {
+    font-size: var(--fs-caption);
+  }
+
+  .footer__copyright {
+    font-size: 0.6rem;
+  }
+
+  /* Contact */
+  .contact-info-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-sm);
+  }
+
+  /* Gallery */
+  .gallery__filter-btn {
+    font-size: 0.6rem;
+    padding: 2px var(--space-sm);
+  }
+
+  /* Booking Form */
+  .booking-form {
+    padding: var(--space-sm);
+  }
+
+  .booking-package__name {
+    font-size: var(--fs-body);
+  }
+
+  .booking-package__price {
+    font-size: var(--fs-h3);
+  }
+
+  /* About */
+  .timeline__text {
+    font-size: var(--fs-caption);
+  }
+
+  .team-card__image {
+    height: 220px;
+  }
+
+  .team-card__info {
+    padding: var(--space-sm);
+  }
+
+  .mission-vision__card {
+    padding: var(--space-md);
+  }
+
+  .mission-vision__text {
+    font-size: var(--fs-small);
+  }
+
+  /* Hajj */
+  .ritual-step {
+    width: 100px;
+  }
+
+  .ritual-step__number {
+    font-size: 0.6rem;
+  }
+
+  .ritual-step__name {
+    font-size: 0.65rem;
+  }
+
+  .checklist__category-title {
+    font-size: 1.1rem;
+  }
+
+  .checklist__item {
+    font-size: var(--fs-caption);
+  }
+
+  /* WhatsApp */
+  .whatsapp-btn {
+    width: 46px;
+    height: 46px;
+    bottom: var(--space-sm);
+    right: var(--space-sm);
+  }
+
+  .whatsapp-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Back to top */
+  .back-to-top {
+    width: 38px;
+    height: 38px;
+    bottom: 70px;
+    right: var(--space-sm);
+  }
+
+  /* Preloader */
+  .preloader__geometric {
+    width: 50px;
+    height: 50px;
+  }
+
+  .preloader__text {
+    font-size: var(--fs-small);
+  }
+
+  /* Buttons */
+  .btn {
+    padding: var(--space-xs) var(--space-md);
+    font-size: 0.6rem;
+  }
+
+  .btn--lg {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--fs-caption);
+  }
+
+  /* Badge */
+  .badge {
+    padding: 1px var(--space-xs);
+    font-size: 0.55rem;
+  }
+
+  /* Form elements */
+  .form-label {
+    font-size: var(--fs-caption);
+  }
+
+  .form-input {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--fs-caption);
+  }
+
+  .form-select {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--fs-caption);
+  }
+
+  .form-textarea {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--fs-caption);
+    min-height: 80px;
+  }
+
+  /* Section title */
+  .section-title__label {
+    font-size: var(--fs-caption);
+  }
+
+  .section-title__decoration-line {
+    width: 30px;
+  }
+
+  .section-title__decoration-diamond {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* --------------------------------------------------------
+   PREFERS REDUCED MOTION
+   -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero__particle {
+    display: none;
+  }
+
+  .hero__scroll-chevron {
+    animation: none;
+  }
+
+  .whatsapp-btn::before {
+    animation: none;
+  }
+
+  .preloader__spinner,
+  .preloader__geometric {
+    animation: none;
+  }
+
+  .departure-card__seats-dot {
+    animation: none;
+  }
+
+  .license-marquee__track {
+    animation: none;
+  }
+
+  .package-card--vip::before {
+    animation: none;
+  }
+
+  .scroll-animate {
+    opacity: 1;
+    transform: none;
+  }
+
+  .scroll-animate--up,
+  .scroll-animate--down,
+  .scroll-animate--left,
+  .scroll-animate--right,
+  .scroll-animate--scale {
+    transform: none;
+  }
+
+  .skeleton {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .animate-float,
+  .animate-float--slow,
+  .animate-float--fast,
+  .animate-bounce,
+  .animate-pulse,
+  .animate-spin,
+  .animate-spin--slow,
+  .animate-spin--reverse,
+  .animate-glowPulse,
+  .animate-breathe,
+  .animate-shimmer,
+  .animate-textShimmer,
+  .animate-geometricRotate,
+  .animate-geometricRotate--slow,
+  .animate-geometricRotate--reverse,
+  .animate-patternDrift,
+  .animate-starRotate,
+  .animate-morphShape,
+  .animate-blink {
+    animation: none;
+  }
+
+  .animate-shimmer::after {
+    animation: none;
+    display: none;
+  }
+
+  .animate-ripple::after {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .parallax,
+  .parallax--slow {
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------
+   PREFERS COLOR SCHEME (Dark mode consideration)
+   -------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  /* Preserve the explicitly designed color scheme;
+     only adjust if user has system dark mode.
+     The site's primary design is already dark-themed
+     in many sections, so we keep the explicit colors. */
+}
+
+/* --------------------------------------------------------
+   HOVER MEDIA QUERY (Devices without hover)
+   -------------------------------------------------------- */
+@media (hover: none) {
+  .package-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-md);
+  }
+
+  .package-card:hover .package-card__image {
+    transform: none;
+  }
+
+  .feature-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .feature-card:hover .feature-card__icon {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+  }
+
+  .departure-card:hover {
+    border-color: var(--color-border);
+    box-shadow: none;
+  }
+
+  .footer__social-link:hover {
+    transform: none;
+  }
+
+  .back-to-top:hover {
+    transform: none;
+  }
+
+  .navbar__link::after {
+    display: none;
+  }
+
+  .navbar__link:hover {
+    color: inherit;
+  }
+
+  .footer__link:hover {
+    padding-left: 0;
+  }
+
+  .hover-lift:hover,
+  .hover-lift--lg:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .hover-scale:hover {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------
+   PRINT STYLES
+   -------------------------------------------------------- */
+@media print {
+  .navbar,
+  .whatsapp-btn,
+  .back-to-top,
+  .preloader,
+  .hero__particles,
+  .hero__scroll-indicator,
+  .newsletter,
+  .footer__social,
+  .lightbox,
+  .gallery__filters,
+  .booking-form__confetti {
+    display: none !important;
+  }
+
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 2rem 0;
+  }
+
+  .hero__overlay {
+    display: none;
+  }
+
+  .hero__bg {
+    display: none;
+  }
+
+  .section {
+    padding: 1rem 0;
+  }
+
+  .package-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  .package-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+}
+
+/* --------------------------------------------------------
+   LANDSCAPE ORIENTATION (Phone landscape)
+   -------------------------------------------------------- */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .hero__title {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .hero__subtitle {
+    font-size: 0.9rem;
+  }
+
+  .hero__arabic {
+    font-size: 1rem;
+  }
+
+  .stats__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .packages__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .navbar__mobile-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-lg);
+  }
+
+  .navbar__mobile-link {
+    font-size: var(--fs-body);
+  }
+}
+
+/* --------------------------------------------------------
+   HIGH DPI / RETINA DISPLAYS
+   -------------------------------------------------------- */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .navbar__link::after {
+    height: 1px;
+  }
+
+  .section-title__decoration-line {
+    height: 1px;
+  }
+}
+
+/* --------------------------------------------------------
+   POINTER: COARSE (Touch devices)
+   -------------------------------------------------------- */
+@media (pointer: coarse) {
+  .form-input,
+  .form-select,
+  .form-textarea {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .navbar__hamburger {
+    width: 48px;
+    height: 48px;
+  }
+
+  .navbar__hamburger-line {
+    width: 28px;
+  }
+
+  .faq__question {
+    min-height: 48px;
+  }
+
+  .checklist__item-check {
+    width: 24px;
+    height: 24px;
+  }
+
+  .gallery__filter-btn {
+    min-height: 44px;
+  }
+}
